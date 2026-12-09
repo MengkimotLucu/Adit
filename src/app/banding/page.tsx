@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { banding, rupiah, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "XL Home vs IndiHome vs MyRepublic vs Biznet — Bandung",
+  title: "Bandingkan Harga WiFi Bandung: XL Home vs Lainnya",
   description:
     "Perbandingan harga dan kecepatan internet rumah di Bandung: XL Home, IndiHome, MyRepublic, dan Biznet Home. Harga dilengkapi status PPN dan FUP.",
   alternates: { canonical: `${site.url}/banding` },
@@ -22,8 +22,11 @@ export default function Banding() {
             belum termasuk PPN 11%.
           </p>
 
-          <div className="mt-14 overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-sm">
+          <div className="mt-14 -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+            <table className="w-full min-w-[520px] border-collapse text-sm">
+              <caption className="sr-only">
+                Perbandingan harga dan kecepatan WiFi rumah di Bandung per Desember 2026
+              </caption>
               <thead>
                 <tr className="border-b border-white/20 text-left text-[11px] uppercase tracking-[0.1em] text-white/55">
                   <th scope="col" className="py-3 pr-4 font-medium">Provider</th>
@@ -57,7 +60,7 @@ export default function Banding() {
 
           <p className="mt-8 max-w-[80ch] text-xs leading-relaxed text-white/45">
             Harga operator lain per Desember 2026 dan bisa berbeda per kota. Tabel ini bukan
-            menyerang merek lain — cuma membandingkan rasio kecepatan terhadap uang yang keluar.
+            menyerang merek lain, cuma membandingkan rasio kecepatan terhadap uang yang keluar.
           </p>
         </div>
       </main>

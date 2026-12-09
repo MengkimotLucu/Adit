@@ -11,11 +11,14 @@ const jakarta = Plus_Jakarta_Sans({
 
 const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://xlhomebandung.id";
 
+const JUDUL = "Pasang WiFi XL Home Bandung, Teknisi Datang Besok";
+const DESKRIPSI =
+  "WiFi rumah fiber XL Home di Bandung Raya. Pasang maksimal 24 jam, instalasi Rp 0 di area perumahan, harga sudah termasuk PPN, tanpa FUP. Cek coverage alamatmu.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(base),
-  title: "Pasang WiFi XL Home Bandung — Pasang Besok, Tanpa FUP",
-  description:
-    "WiFi rumah fiber XL Home di Bandung Raya. Pasang maksimal 24 jam, biaya instalasi Rp 0 di area perumahan, harga sudah termasuk PPN. Cek coverage alamatmu.",
+  title: { default: JUDUL, template: "%s | XL Home Bandung" },
+  description: DESKRIPSI,
   keywords: [
     "pasang wifi bandung",
     "pasang wifi xl home bandung",
@@ -30,14 +33,23 @@ export const metadata: Metadata = {
     "pasang wifi cileunyi",
   ],
   alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
     type: "website",
     locale: "id_ID",
     siteName: "XL Home Bandung",
-    title: "Pasang WiFi XL Home Bandung — Pasang Besok, Tanpa FUP",
-    description:
-      "Fiber XL Home untuk Bandung Raya. Cek coverage alamat, harga final termasuk PPN, teknisi maksimal 24 jam.",
+    title: JUDUL,
+    description: DESKRIPSI,
+    url: base,
+    images: [{ url: "/img/bdg-dusk.jpg", width: 1200, height: 630, alt: "Kota Bandung menjelang malam" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: JUDUL,
+    description: DESKRIPSI,
+    images: ["/img/bdg-dusk.jpg"],
+  },
+  formatDetection: { telephone: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

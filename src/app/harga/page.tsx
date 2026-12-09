@@ -3,7 +3,7 @@ import { DaftarPaket } from "@/components/konten";
 import { site, wa } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Harga Paket WiFi XL Home Bandung — SPARK & Area Bebas",
+  title: "Harga Paket WiFi XL Home Bandung",
   description:
     "Daftar harga paket fiber XL Home di Bandung Raya: SPARK 20–1000 Mbps untuk perumahan dan cluster, plus area bebas. Harga sudah termasuk PPN, pasang gratis.",
   alternates: { canonical: `${site.url}/harga` },
@@ -19,7 +19,7 @@ export default function Harga() {
             Harga yang kamu bayar, bukan harga promo
           </h1>
           <p className="mt-5 max-w-[58ch] text-[15px] leading-relaxed text-white/65">
-            Dua skema tergantung posisi rumah. Perumahan dan cluster pakai SPARK — harga sudah
+            Dua skema tergantung posisi rumah. Perumahan dan cluster pakai SPARK, harga sudah
             termasuk PPN 11% dan pasang gratis. Di luar cluster pakai skema area bebas.
           </p>
 

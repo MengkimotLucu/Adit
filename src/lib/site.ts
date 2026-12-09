@@ -25,7 +25,7 @@ export type Paket = {
   perangkat: string;
 };
 
-/** Perumahan / cluster — SPARK. Harga sudah termasuk PPN. */
+/** Perumahan / cluster pakai SPARK. Harga sudah termasuk PPN. */
 export const spark: Paket[] = [
   { id: "spark-starter", nama: "Spark Starter", mbps: 20, harga: 205_000, lama: "/bulan", instalasi: "+ pasang Rp 100.000", untuk: "Kos atau kamar sewa, 2–3 perangkat", perangkat: "2–3 perangkat" },
   { id: "spark-250", nama: "Spark 250", mbps: 250, harga: 254_190, lama: "/bulan", instalasi: "Pasang gratis", unggulan: true, untuk: "Streaming 4K dua TV, kerja dari rumah", perangkat: "Hingga 10 perangkat" },
@@ -35,16 +35,16 @@ export const spark: Paket[] = [
   { id: "spark-1000", nama: "Spark 1000", mbps: 1000, harga: 999_000, lama: "/bulan", instalasi: "Pasang gratis", untuk: "Gigabit penuh, home office, kreator video", perangkat: "20+ perangkat" },
 ];
 
-/** Area bebas — di luar cluster. Biaya pasang mengikuti hasil survei. */
+/** Area bebas, di luar cluster. Biaya pasang mengikuti hasil survei. */
 export const bebas: Paket[] = [
   { id: "bebas-100", nama: "Area bebas 100", mbps: 100, harga: 243_090, lama: "/bulan", instalasi: "Pasang sesuai survei", untuk: "Rumah non-cluster, gang, kampung kota", perangkat: "Hingga 8 perangkat" },
-  { id: "bebas-3in1-50", nama: "3+1 bulan — 50 Mbps", mbps: 50, harga: 721_000, lama: "/4 bulan", instalasi: "Termasuk PPN 11%", unggulan: true, untuk: "Bayar di muka, tanpa tagihan tiap bulan", perangkat: "Hingga 6 perangkat" },
-  { id: "bebas-3in1-100", nama: "3+1 bulan — 100 Mbps", mbps: 100, harga: 876_900, lama: "/4 bulan", instalasi: "Termasuk PPN 11%", untuk: "Bayar di muka, kecepatan dua kali lipat", perangkat: "Hingga 8 perangkat" },
+  { id: "bebas-3in1-50", nama: "3+1 bulan 50 Mbps", mbps: 50, harga: 721_000, lama: "/4 bulan", instalasi: "Termasuk PPN 11%", unggulan: true, untuk: "Bayar di muka, tanpa tagihan tiap bulan", perangkat: "Hingga 6 perangkat" },
+  { id: "bebas-3in1-100", nama: "3+1 bulan 100 Mbps", mbps: 100, harga: 876_900, lama: "/4 bulan", instalasi: "Termasuk PPN 11%", untuk: "Bayar di muka, kecepatan dua kali lipat", perangkat: "Hingga 8 perangkat" },
 ];
 
 export const rupiah = (n: number) => "Rp " + n.toLocaleString("id-ID");
 
-/** Wilayah yang paling sering dipasang. Bukan janji coverage — tetap dicek per alamat. */
+/** Wilayah yang paling sering dipasang. Bukan janji coverage. Tetap dicek per alamat. */
 export const coverage: { wilayah: string; kecamatan: string[] }[] = [
   { wilayah: "Kota Bandung", kecamatan: ["Antapani", "Arcamanik", "Buahbatu", "Cibiru", "Gedebage", "Kiaracondong", "Lengkong", "Mandalajati", "Rancasari", "Regol", "Sukajadi", "Sukasari", "Coblong", "Cidadap", "Cicendo", "Ujungberung"] },
   { wilayah: "Kab. Bandung", kecamatan: ["Baleendah", "Bojongsoang", "Cileunyi", "Dayeuhkolot", "Katapang", "Margaasih", "Margahayu", "Rancaekek", "Soreang"] },
@@ -76,7 +76,7 @@ export const faq: { t: string; j: string }[] = [
   },
   {
     t: "Ada FUP-nya?",
-    j: "Paket fiber SPARK dan area bebas tidak memakai FUP. 100 Mbps di tanggal 1 tetap 100 Mbps di tanggal 30. Layanan wireless FWA punya batas wajar sendiri — kalau pemakaianmu berat, ambil yang fiber.",
+    j: "Paket fiber SPARK dan area bebas tidak memakai FUP. 100 Mbps di tanggal 1 tetap 100 Mbps di tanggal 30. Layanan wireless FWA punya batas wajar sendiri; kalau pemakaianmu berat, ambil yang fiber.",
   },
   {
     t: "Kontraknya berapa lama, ada penalti?",

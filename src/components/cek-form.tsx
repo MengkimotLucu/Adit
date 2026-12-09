@@ -29,7 +29,7 @@ export default function CekForm({ opsiPaket }: Props) {
         body: JSON.stringify({ ...data, sumber: "cek-coverage" }),
       });
     } catch {
-      // API mati tidak boleh memblokir pelanggan — WA tetap jadi jalur utama
+      // API mati tidak boleh memblokir pelanggan; WA tetap jadi jalur utama
     }
 
     const paket = opsiPaket.find((p) => p.id === data.paket)?.label ?? "belum tentu, minta rekomendasi";

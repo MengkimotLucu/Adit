@@ -11,32 +11,62 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
+      "@type": "InternetServiceProvider",
       "@id": `${site.url}/#bisnis`,
-      name: "XL Home Bandung — Sales Resmi",
+      name: "XL Home Bandung, Sales Resmi",
       description:
         "Pemasangan WiFi rumah fiber XL Home untuk Bandung Raya. Instalasi maksimal 24 jam, biaya pasang Rp 0 di area perumahan, tanpa FUP.",
       url: site.url,
-      image: `${site.url}/brand/xl-home.svg`,
+      image: `${site.url}/img/bdg-dusk.jpg`,
+      logo: `${site.url}/brand/xl-home.svg`,
       telephone: "+628976461233",
-      priceRange: "Rp205.000 – Rp999.000",
-      openingHours: "Mo-Su 08:00-21:00",
+      priceRange: "Rp205.000 - Rp999.000",
+      currenciesAccepted: "IDR",
+      paymentAccepted: "Transfer bank, e-wallet, tagihan bulanan",
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "08:00",
+        closes: "21:00",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bandung",
+        addressRegion: "Jawa Barat",
+        addressCountry: "ID",
+      },
+      geo: { "@type": "GeoCoordinates", latitude: -6.9175, longitude: 107.6191 },
       areaServed: coverage.map((c) => ({
         "@type": "AdministrativeArea",
         name: `${c.wilayah}, Jawa Barat`,
       })),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Paket WiFi XL Home Bandung",
+        itemListElement: spark.map((p) => ({
+          "@type": "Offer",
+          name: `XL Home ${p.nama}`,
+          price: p.harga,
+          priceCurrency: "IDR",
+          url: `${site.url}/harga`,
+        })),
+      },
     },
     ...spark.map((p) => ({
       "@type": "Product",
       name: `XL Home ${p.nama} ${p.mbps} Mbps`,
       description: p.untuk,
+      image: `${site.url}/img/bdg-dusk.jpg`,
+      sku: p.id,
       brand: { "@type": "Brand", name: "XL Home" },
       offers: {
         "@type": "Offer",
         price: p.harga,
         priceCurrency: "IDR",
         availability: "https://schema.org/InStock",
+        url: `${site.url}/harga`,
         areaServed: "Bandung Raya",
+        seller: { "@id": `${site.url}/#bisnis` },
       },
     })),
     {
@@ -46,6 +76,14 @@ const jsonLd = {
         name: f.t,
         acceptedAnswer: { "@type": "Answer", text: f.j },
       })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#situs`,
+      url: site.url,
+      name: "XL Home Bandung",
+      inLanguage: "id-ID",
+      publisher: { "@id": `${site.url}/#bisnis` },
     },
   ],
 };
@@ -96,7 +134,7 @@ export function PaketCard({ p, highlight }: { p: Paket; highlight?: boolean }) {
   );
 }
 
-/** Grid semua paket — dipakai halaman utama dan /harga. */
+/** Grid semua paket, dipakai halaman utama dan /harga. */
 export function DaftarPaket() {
   return (
     <>
@@ -127,7 +165,7 @@ export function DaftarPaket() {
       <div className="mt-12 grid gap-6 rounded-2xl border border-white/12 p-6 sm:grid-cols-3">
         {[
           ["Bulan pertama", "Hanya harga paket. Tidak ada biaya aktivasi maupun sewa modem terpisah."],
-          ["Kontrak", "Minimal 12 bulan. Putus lebih awal penalti Rp 1.000.000 — kami sebut di depan."],
+          ["Kontrak", "Minimal 12 bulan. Putus lebih awal penalti Rp 1.000.000, kami sebut di depan."],
           ["Belum yakin", "Kirim jumlah perangkat dan pola pemakaianmu, kami sarankan paketnya."],
         ].map(([t, d]) => (
           <div key={t}>
@@ -139,21 +177,24 @@ export function DaftarPaket() {
 
       <p className="mt-6 max-w-[72ch] text-xs leading-relaxed text-white/45">
         Harga mengikuti promo XL Home dan bisa berubah. Kalau jarak rumah ke titik ODP jauh,
-        ada biaya kabel tambahan — kami sampaikan angkanya sebelum kamu setuju.
+        ada biaya kabel tambahan, dan kami sampaikan angkanya sebelum kamu setuju.
       </p>
     </>
   );
 }
 
-/** Ulasan ringkas di beranda. Contoh format — ganti teksnya dengan kutipan asli dari WhatsApp. */
+/** Ulasan ringkas di beranda. Konten masih contoh; jangan tayang sebelum diganti kutipan asli. */
 export function Ulasan() {
-  // ponytail: isi dulu di komponen; pindah ke lib/site.ts kalau sudah dipakai halaman lain.
+  // Rizky dan Bu Yanti: cerita pemasangan asli, dipakai di section "Cerita pemasangan".
+  // ponytail: blok kutipan pendek ini masih teks contoh. Ganti dengan kutipan WhatsApp asli,
+  // atau hapus pemanggilan <Ulasan /> di page.tsx sampai datanya ada.
   const ulasan = [
     { nama: "Dian", area: "Cibiru", isi: "Pasangnya cepat, berangkat kerja jam 8, sore sudah bisa Netflix." },
     { nama: "Fajar", area: "Buahbatu", isi: "Upload sama kencangnya dengan download. Backup kerja lancar." },
     { nama: "Nadia", area: "Cimahi Selatan", isi: "Dijelasin apa adanya, termasuk penalti kontrak. Tidak ada kejutan di tagihan." },
     { nama: "Hendra", area: "Padalarang", isi: "Teknisi matikan modem lama, pasang yang baru, lalu tes ulang speednya di depan." },
   ];
+
 
   return (
     <section className="border-b border-ink-950/10 bg-white">

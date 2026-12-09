@@ -3,8 +3,8 @@ import CekAlamat from "@/components/cek-alamat";
 import { DaftarPaket, JsonLd, Ulasan } from "@/components/konten";
 
 const TANDA = [
-  ["24 jam", "Daftar pagi, sore teknisi sudah di depan pagar.", "Instalasi setelah coverage lolos — slot kamu yang pilih."],
-  ["Tanpa FUP", "100 Mbps tanggal 1, 100 Mbps tanggal 30.", "Tidak ada kuota yang mengempis di tengah bulan."],
+  ["24 jam", "Daftar pagi, sore teknisi sudah di depan pagar.", "Pasang dijadwalkan setelah coverage lolos, bukan besok pagi baru dicek."],
+  ["Tanpa FUP", "100 Mbps tanggal 1, 100 Mbps tanggal 30.", "Tidak ada kuota yang menyusut di tengah bulan."],
   ["PPN sudah masuk", "Rp 254.190. Itu tagihan final.", "Bukan 'mulai dari'. Tidak ada biaya aktivasi nyelip."],
   ["Fiber ke ONT", "Kabel optik, bukan modem yang bergantung sinyal.", "Hujan deras, kecepatan tetap sama."],
 ];
@@ -12,13 +12,13 @@ const TANDA = [
 const CERITA = [
   {
     kutip:
-      "Rumah di Cigadung, sudah langganan provider lain 3 tahun. Kabel putus tiap hujan. Tim XL survei Selasa, pasang Rabu pagi, sore sudah dipakai meeting.",
+      "Di Cigadung saya langganan provider lain 3 tahun, kabelnya putus tiap hujan. Tim XL survei Selasa, pasang Rabu pagi, sore sudah dipakai meeting.",
     nama: "Rizky",
     detail: "Spark 300 · Cigadung",
   },
   {
     kutip:
-      "Kos anak saya di Jatinangor. Dua hari sebelumnya ditolak provider lain karena katanya jalur penuh. Di sini dicek dulu per nomor rumah, ternyata bisa.",
+      "Kos anak saya di Jatinangor sempat ditolak provider lain, katanya jalur penuh. Di sini dicek dulu per nomor rumah, ternyata bisa.",
     nama: "Bu Yanti",
     detail: "Spark Starter 20 · Jatinangor",
   },
@@ -36,12 +36,12 @@ export default function Home() {
     <main id="atas">
       <JsonLd />
 
-      {/* HERO — foto full-bleed, gelap di kiri, terang di kanan */}
-      <section className="relative isolate flex min-h-[92svh] items-center overflow-hidden bg-ink-950 grain">
+      {/* HERO: foto full-bleed, gelap di kiri, terang di kanan */}
+      <section className="relative isolate flex min-h-[84svh] items-center overflow-hidden bg-ink-950 grain sm:min-h-[88svh]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/img/bdg-dusk.jpg"
-          alt="Panorama Kota Bandung saat senja — jaringan fiber XL Home menjangkau rumah di seluruh Bandung Raya"
+          alt="Panorama Kota Bandung saat senja, jaringan fiber XL Home menjangkau rumah di seluruh Bandung Raya"
           className="absolute inset-0 -z-10 size-full scale-105 object-cover object-[center_45%] motion-safe:animate-[drift_28s_ease-in-out_infinite_alternate]"
           fetchPriority="high"
         />
@@ -59,7 +59,7 @@ export default function Home() {
             </p>
 
             <h1 style={{ animationDelay: "0.08s" }} className="stagger mt-7 max-w-[16ch] text-display font-semibold text-balance text-white">
-              Pasang WiFi rumah Bandung, besok sudah nyala
+              Pasang WiFi XL Home Bandung, besok sudah nyala
             </h1>
 
             <p style={{ animationDelay: "0.16s" }} className="stagger mt-8 max-w-[46ch] text-[15px] leading-relaxed text-white/75 sm:text-base">
@@ -86,8 +86,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Kartu harga mengambang — pecah grid, bukan strip angka biasa */}
-          <div style={{ animationDelay: "0.34s" }} className="stagger lg:pb-2">
+          {/* Kartu harga mengambang: pecah grid, bukan strip angka biasa. Disembunyikan di HP
+              karena harga dan paket sudah tampil penuh di section HARGA. */}
+          <div style={{ animationDelay: "0.34s" }} className="stagger hidden lg:block lg:pb-2">
             <div className="rounded-3xl border border-white/15 bg-white/8 p-6 backdrop-blur-md">
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-xl-lime">Paling sering diambil</p>
               <p className="mt-4 flex items-baseline gap-2 text-white">
@@ -124,7 +125,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BUKTI — strip cepat, bukan kartu melayang */}
+      {/* BUKTI: strip cepat, bukan kartu melayang */}
       <section className="border-b border-ink-950/10 bg-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
           {TANDA.map(([angka, depan, belakang], i) => (
@@ -151,8 +152,12 @@ export default function Home() {
                 Harga yang kamu bayar, bukan harga promo
               </h2>
               <p className="mt-5 text-[15px] leading-relaxed text-white/65">
-                Pilih sesuai posisi rumahmu. Perumahan dan cluster pakai SPARK — harganya sudah
-                termasuk PPN 11%. Di luar cluster pakai skema area bebas.
+                Pilih sesuai posisi rumahmu. Perumahan dan cluster pakai SPARK, harganya sudah
+                termasuk PPN 11%. Di luar cluster pakai skema area bebas.{" "}
+                <a href="/banding" className="font-medium text-white underline decoration-xl-lime decoration-2 underline-offset-4">
+                  Bandingkan dengan IndiHome, MyRepublic, dan Biznet
+                </a>
+                .
               </p>
             </div>
             <a href="/harga" className="group inline-flex shrink-0 text-sm font-medium text-xl-lime hover:text-white">
@@ -167,7 +172,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CERITA PELANGGAN — kartu miring, satu besar */}
+      {/* CERITA PELANGGAN: kartu miring, satu besar */}
       <section className="border-b border-ink-950/10 bg-white">
         <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
           <div className="max-w-[46ch]" data-reveal>
@@ -208,7 +213,7 @@ export default function Home() {
             <h2 className="mt-3 text-display font-semibold text-ink-950">Bandung Raya</h2>
             <p className="mt-5 max-w-[40ch] text-[15px] leading-relaxed text-ink-600">
               Ini wilayah yang paling sering kami pasang. Masuk kecamatan belum tentu jalur fiber
-              lewat depan rumahmu — tetap dicek per alamat dulu.
+              lewat depan rumahmu. Tetap dicek per alamat dulu.
             </p>
             <a
               href="/coverage"
@@ -233,14 +238,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CARA PASANG — timeline horizontal dengan garis penghubung */}
+      {/* CARA PASANG: timeline horizontal dengan garis penghubung */}
       <section className="border-b border-ink-950/10">
         <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
           <h2 className="max-w-[26ch] text-display font-semibold text-balance text-ink-950" data-reveal>
             Dari chat sampai internet nyala
           </h2>
           <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-ink-600" data-reveal data-delay={0.05}>
-            Rata-rata selesai dalam satu hari kerja. Kalau lebih, biasanya karena izin gedung —
+            Rata-rata selesai dalam satu hari kerja. Kalau lebih, biasanya karena izin gedung,
             bukan karena teknisinya.
           </p>
           <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -252,6 +257,13 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <p className="mt-10 text-sm text-ink-600" data-reveal>
+            Masih ragu soal kontrak, FUP, atau biaya tambahan?{" "}
+            <a href="/faq" className="font-semibold text-ink-950 underline decoration-xl-lime decoration-2 underline-offset-4 hover:decoration-ink-950">
+              Baca pertanyaan yang paling sering ditanya
+            </a>
+            .
+          </p>
         </div>
       </section>
 

@@ -20,16 +20,16 @@ export default function Footer() {
       <div className="relative isolate overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/img/cand1.jpg"
+          src="/img/pexels-photo-247599.jpeg"
           alt=""
           aria-hidden
-          className="absolute inset-0 -z-10 size-full object-cover object-[70%_60%]"
+          className="absolute inset-0 -z-10 size-full object-cover object-center"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink-950/55 via-ink-950/85 to-ink-950" aria-hidden />
+        <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink-950/45 via-ink-950/85 to-ink-950" aria-hidden />
 
         <div className="mx-auto max-w-6xl px-5 pt-16 pb-14 lg:pt-20 lg:pb-16">
-          {/* Pita besar: satu ajakan, bukan tiga kolom kecil yang renggang. */}
-          <div className="flex flex-col gap-8 border-b border-white/15 pb-12 lg:flex-row lg:items-end lg:justify-between">
+          {/* Pita besar: satu ajakan, bukan tiga kolom kecil yang kuyu. */}
+          <div className="flex flex-col gap-6 border-b border-white/15 pb-10 sm:gap-8 sm:pb-12 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.18em] text-xl-lime uppercase">
                 Sales resmi · Bandung Raya
@@ -38,12 +38,12 @@ export default function Footer() {
                 Mau pasang minggu ini? Teknisi bisa survei besok.
               </p>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="flex shrink-0 flex-wrap gap-2.5 sm:gap-3">
               <a
                 href={wa(site.wa1, "Halo, mau cek coverage XL Home di Bandung.")}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 rounded-full bg-xl-lime px-5 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-xl-lime-deep"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-xl-lime px-5 py-3.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-xl-lime-deep sm:flex-none"
               >
                 <IkonWA /> WhatsApp 1
               </a>
@@ -51,14 +51,14 @@ export default function Footer() {
                 href={wa(site.wa2, "Halo, mau cek coverage XL Home di Bandung.")}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-white/70"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-white/70 sm:flex-none"
               >
                 <IkonWA /> WhatsApp 2
               </a>
             </div>
           </div>
 
-          <div className="mt-12 grid gap-10 sm:grid-cols-[1.4fr_1fr]">
+          <div className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-[1.4fr_1fr] sm:gap-10">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/xl-home.svg" alt="XL Home" className="h-5 w-auto" width={248} height={72} />
@@ -70,10 +70,10 @@ export default function Footer() {
 
             <nav aria-label="Footer">
               <h2 className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase">Halaman</h2>
-              <ul className="mt-4 grid grid-cols-2 gap-y-2.5 text-sm text-white/70 sm:grid-cols-1">
+              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-white/75 sm:grid-cols-1">
                 {HALAMAN.map((n) => (
                   <li key={n.href}>
-                    <a href={n.href} className="transition-colors hover:text-white">
+                    <a href={n.href} className="inline-block py-1 transition-colors hover:text-white">
                       {n.label}
                     </a>
                   </li>
@@ -81,13 +81,13 @@ export default function Footer() {
               </ul>
             </nav>
           </div>
-          {/* sisa ruang navy polos — setengah bawah footer tanpa foto */}
-          <div className="h-10" aria-hidden />
+          {/* ruang navy polos: setengah bawah footer tanpa foto */}
+          <div className="h-8 sm:h-10" aria-hidden />
         </div>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-[11px] text-white/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1.5 px-5 py-5 text-[11px] text-white/40 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <p>© {new Date().getFullYear()} XL Home Bandung · bukan situs resmi XL Axiata</p>
           <p>Setiap hari, 08.00–21.00 WIB</p>
         </div>

@@ -17,7 +17,7 @@ export default function CekAlamat() {
           </h2>
           <p className="mt-5 max-w-[44ch] text-[15px] leading-relaxed text-ink-600">
             Tidak ada survei berbayar dan tidak ada paksaan. Kalau jalur fiber belum sampai ke
-            rumahmu, kamu tidak bayar apa pun — kami cuma kabari perkiraan waktunya.
+            rumahmu, kamu tidak bayar apa pun. Kami cuma kabari perkiraan waktunya.
           </p>
           <ul className="mt-7 space-y-3 text-sm text-ink-700">
             {["Cek coverage tanpa biaya", "Jadwal pasang kamu yang pilih", "Harga dikunci sebelum daftar"].map((t) => (
