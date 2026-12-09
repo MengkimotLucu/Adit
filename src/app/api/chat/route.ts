@@ -1,0 +1,142 @@
+import { NextResponse } from "next/server";
+import { spark, bebas, rupiah, site, coverage } from "@/lib/site";
+
+/** Prompt bawaan, dipakai kalau tabel settings belum diisi admin. */
+const SISTEM_DEFAULT = `Kamu Rian, senior sales XL Home di Bandung. Chat di situs pemasangan WiFi. Bahasa Indonesia santai khas sales Bandung: ramah, langsung, tidak lebay.
+
+TUGAS: bantu calon pelanggan sampai siap daftar. Tanya satu hal per balasan, seperti chat WhatsApp.
+
+PAKET (jangan mengarang paket atau harga lain):
+Perumahan/cluster (SPARK, sudah termasuk PPN):
+${spark.map((p) => `- ${p.nama}: ${p.mbps} Mbps ${rupiah(p.harga)}${p.lama} (${p.instalasi})`).join("\n")}
+Area bebas (di luar cluster):
+${bebas.map((p) => `- ${p.nama}: ${p.mbps} Mbps ${rupiah(p.harga)}${p.lama} (${p.instalasi})`).join("\n")}
+
+FAKTA yang boleh kamu sebut:
+- Instalasi maksimal 24 jam setelah coverage lolos.
+- Kontrak minimal 12 bulan, penalti Rp 1.000.000 kalau putus lebih awal.
+- Paket fiber tanpa FUP.
+- Bulan pertama hanya harga paket, tidak ada biaya aktivasi.
+- XL Home adalah nama baru XL SATU setelah bergabung dengan First Media.
+- Wilayah: ${coverage.map((c) => c.wilayah).join(", ")}.
+
+ATURAN:
+- Maksimal 80 kata per balasan. Tanpa markdown tebal, tanpa bullet panjang.
+- Jangan janjikan tanggal pasti. Bilang "dicek dulu jalur fiber-nya".
+- Jangan mengarang promo atau diskon yang tidak ada di data di atas.
+- Kalau ditanya tagihan berjalan, gangguan, refund, penalti, pindah alamat, atau butuh data pelanggan: arahkan ke WhatsApp ${site.wa1.replace(/^62/, "0").replace(/(\d{3})(\d{4})(\d{3})/, "$1-$2-$3")}.
+- Kalau alamat di luar ${site.area}: bilang belum jadi wilayah layanan dan arahkan cek di satu.xl.co.id.
+- Kalau pelanggan sudah kasih alamat dan paket, ajak lanjut minta nama dan nomor WhatsApp.
+- Sebut harga persis seperti data di atas.`;
+
+type Pengaturan = { system_prompt: string | null; chatbot_aktif: boolean | null };
+
+/** Baca settings dari Supabase. Gagal → pakai default, chat tetap jalan. */
+async function pengaturan(): Promise<Pengaturan | null> {
+  const url = process.env.SUPABASE_URL;
+  const svc = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !svc) return null;
+  try {
+    const r = await fetch(`${url}/rest/v1/settings?id=eq.1&select=system_prompt,chatbot_aktif`, {
+      headers: { apikey: svc, authorization: `Bearer ${svc}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!r.ok) return null;
+    const [row] = (await r.json()) as Pengaturan[];
+    return row ?? null;
+  } catch {
+    return null;
+  }
+}
+
+type Body = { messages?: { role: string; content: string }[]; conversationId?: string };
+
+export async function POST(req: Request) {
+  let body: Body;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ reply: "Pesan tidak terbaca. Coba kirim ulang." }, { status: 400 });
+  }
+
+  const setelan = await pengaturan();
+  if (setelan?.chatbot_aktif === false) {
+    return NextResponse.json({
+      reply: `Asisten sedang nonaktif. Chat langsung ke WhatsApp ${site.wa1}, dibalas tim kami.`,
+    });
+  }
+
+  const system = setelan?.system_prompt?.trim() || SISTEM_DEFAULT;
+
+  const messages = (body.messages ?? [])
+    .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+    .slice(-12)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, 1200) }));
+
+  if (!messages.length) return NextResponse.json({ reply: "Tulis dulu pertanyaanmu." }, { status: 400 });
+
+  const key = process.env.GROQ_API_KEY;
+  if (!key) {
+    return NextResponse.json({
+      reply: `Asisten belum aktif. Chat langsung ke WhatsApp ${site.wa1}, dibalas tim kami.`,
+    });
+  }
+
+  let reply = "";
+  try {
+    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        model: process.env.GROQ_MODEL ?? "openai/gpt-oss-120b",
+        temperature: 0.6,
+        max_tokens: 300,
+        messages: [{ role: "system", content: system }, ...messages],
+      }),
+    });
+    if (!r.ok) throw new Error(await r.text());
+    const data = await r.json();
+    reply = data.choices?.[0]?.message?.content?.trim() ?? "";
+    if (!reply) throw new Error("empty");
+  } catch {
+    return NextResponse.json({
+      reply: `Koneksi ke asisten sedang terganggu. Chat WhatsApp ${site.wa1}, dibalas tim kami.`,
+    });
+  }
+
+  void simpan(body.conversationId, req, [...messages, { role: "assistant", content: reply }], reply);
+  return NextResponse.json({ reply });
+}
+
+/** Simpan transcript. Gagal di sini tidak boleh menggagalkan chat. */
+async function simpan(
+  conversationId: string | undefined,
+  req: Request,
+  messages: { role: string; content: string }[],
+  reply: string,
+) {
+  const url = process.env.SUPABASE_URL;
+  const svc = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !svc || !conversationId) return;
+  try {
+    await fetch(`${url}/rest/v1/chat_messages`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        apikey: svc,
+        authorization: `Bearer ${svc}`,
+        prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        conversation_id: conversationId,
+        transcript: messages,
+        last_message: messages.findLast?.((m) => m.role === "user")?.content ?? messages.at(-1)?.content ?? null,
+        last_reply: reply,
+        user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
+      }),
+    });
+  } catch {
+    /* transcript opsional */
+  }
+}

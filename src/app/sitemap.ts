@@ -1,0 +1,14 @@
+import type { MetadataRoute } from "next";
+
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://xlhomebandung.id";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const t = new Date();
+  return [
+    { url: base, lastModified: t, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/harga`, lastModified: t, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/coverage`, lastModified: t, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/faq`, lastModified: t, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/banding`, lastModified: t, changeFrequency: "monthly", priority: 0.6 },
+  ];
+}
