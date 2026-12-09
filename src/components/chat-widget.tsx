@@ -1,9 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { site, wa } from "@/lib/site";
 
+type Msg = { role: "user" | "assistant"; content: string };
+
 const PESAN = "Halo, mau cek coverage XL Home di Bandung.";
+
+const GREETING: Msg = {
+  role: "assistant",
+  content:
+    "Halo, saya Rian dari sales XL Home Bandung. Mau pasang di alamat mana? Saya cek dulu jalur fiber-nya sudah masuk atau belum.",
+};
+
+const QUICK = ["Cek coverage alamat saya", "Beda paket 250 dan 300?", "Biaya pasangnya berapa?"];
 
 const IkonWa = ({ size = 22 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -11,82 +21,203 @@ const IkonWa = ({ size = 22 }: { size?: number }) => (
   </svg>
 );
 
+const IkonChat = ({ size = 24 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.6-4.9A8.4 8.4 0 1 1 21 11.5Z" />
+  </svg>
+);
+
+const IkonX = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+);
+
 /**
- * Satu tombol toggle melayang. Klik = keluar 3 ikon: WhatsApp 1, WhatsApp 2
- * (keduanya langsung ke wa.me), dan chatbot. Klik lagi (X) = tertutup semua.
+ * Widget chat: satu tombol bulat. Klik = keluar panel chatbot di situs + 2 WA.
+ * Tombol berubah jadi X dan menutup semuanya.
  */
 export default function ChatWidget() {
-  const [buka, setBuka] = useState(false);
-  const [chat, setChat] = useState(false);
+  const [panel, setPanel] = useState(false);
+  const [pesan, setPesan] = useState<Msg[]>([GREETING]);
+  const [teks, setTeks] = useState("");
+  const [sibuk, setSibuk] = useState(false);
+  const [idObrolan] = useState(() => (typeof crypto !== "undefined" ? crypto.randomUUID() : undefined));
+  const bawah = useRef<HTMLDivElement>(null);
 
-  const wa1 = wa(site.wa1, PESAN);
-  const wa2 = wa(site.wa2, PESAN);
+  useEffect(() => {
+    if (panel) bawah.current?.scrollIntoView({ block: "end" });
+  }, [pesan, panel, sibuk]);
+
+  const kirim = useCallback(
+    async (isi: string) => {
+      const t = isi.trim();
+      if (!t || sibuk) return;
+      setTeks("");
+      const baru: Msg[] = [...pesan, { role: "user", content: t }];
+      setPesan(baru);
+      setSibuk(true);
+      try {
+        const r = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ messages: baru, conversationId: idObrolan }),
+        });
+        const d = await r.json();
+        setPesan((m) => [...m, { role: "assistant", content: d.reply ?? "Coba kirim ulang." }]);
+      } catch {
+        setPesan((m) => [...m, { role: "assistant", content: "Koneksi terganggu. Coba lagi sebentar." }]);
+      } finally {
+        setSibuk(false);
+      }
+    },
+    [sibuk, pesan, idObrolan],
+  );
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5 sm:right-5 sm:bottom-5">
-      <div
-        className={`flex flex-col items-end gap-2.5 transition-all duration-200 ${
-          buka ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
-        }`}
-      >
-        <a
-          href={wa1}
-          target="_blank"
-          rel="noopener"
-          tabIndex={buka ? 0 : -1}
-          aria-label="Chat WhatsApp 1"
-          title="WhatsApp 1"
-          className="grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-ink-950/20 transition-transform hover:-translate-y-0.5"
+    <>
+      {panel && (
+        <div
+          role="dialog"
+          aria-label="Konsultasi pemasangan XL Home"
+          className="fixed inset-x-3 bottom-3 z-50 flex max-h-[86dvh] flex-col overflow-hidden rounded-2xl border border-ink-950/10 bg-white shadow-2xl shadow-ink-950/25 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[400px]"
         >
-          <IkonWa />
-        </a>
-        <a
-          href={wa2}
-          target="_blank"
-          rel="noopener"
-          tabIndex={buka ? 0 : -1}
-          aria-label="Chat WhatsApp 2"
-          title="WhatsApp 2"
-          className="grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-ink-950/20 transition-transform hover:-translate-y-0.5"
+          <header className="flex items-start justify-between gap-3 border-b border-ink-950/8 px-4 py-3">
+            <div>
+              <p className="text-sm font-semibold text-ink-950">Rian, sales XL Home</p>
+              <p className="mt-0.5 text-xs text-ink-600">Biasanya balas dalam hitungan menit</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPanel(false)}
+              aria-label="Tutup chat"
+              className="grid size-8 shrink-0 place-items-center rounded-full text-ink-500 hover:bg-ink-950/5 hover:text-ink-950"
+            >
+              <IkonX size={16} />
+            </button>
+          </header>
+
+          <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4">
+            {pesan.map((m, i) => (
+              <p
+                key={i}
+                className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                  m.role === "assistant"
+                    ? "bg-ink-950/5 text-ink-900"
+                    : "ml-auto bg-ink-950 text-white"
+                }`}
+              >
+                {m.content}
+              </p>
+            ))}
+            {sibuk && <p className="text-xs text-ink-500">Rian sedang menulis...</p>}
+            {pesan.length === 1 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {QUICK.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => void kirim(q)}
+                    className="rounded-full border border-ink-950/15 px-3 py-1.5 text-xs text-ink-700 hover:border-ink-950/35 hover:text-ink-950"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div ref={bawah} />
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void kirim(teks);
+            }}
+            className="flex items-end gap-2 border-t border-ink-950/8 p-3"
+          >
+            <input
+              value={teks}
+              onChange={(e) => setTeks(e.target.value)}
+              placeholder="Tulis alamat atau pertanyaan"
+              aria-label="Tulis pesan"
+              className="min-w-0 flex-1 rounded-full border border-ink-950/15 px-4 py-2.5 text-sm text-ink-950 outline-none focus:border-ink-950/45"
+            />
+            <button
+              type="submit"
+              disabled={sibuk || !teks.trim()}
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-ink-950 text-white disabled:opacity-40"
+              aria-label="Kirim"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+              </svg>
+            </button>
+          </form>
+
+          <div className="flex gap-2 border-t border-ink-950/8 px-3 py-2.5">
+            <a
+              href={wa(site.wa1, PESAN)}
+              target="_blank"
+              rel="noopener"
+              className="flex-1 rounded-full bg-[#25D366]/10 py-2 text-center text-xs font-medium text-[#128C7E] hover:bg-[#25D366]/20"
+            >
+              Lanjut di WhatsApp 1
+            </a>
+            <a
+              href={wa(site.wa2, PESAN)}
+              target="_blank"
+              rel="noopener"
+              className="flex-1 rounded-full bg-[#25D366]/10 py-2 text-center text-xs font-medium text-[#128C7E] hover:bg-[#25D366]/20"
+            >
+              Lanjut di WhatsApp 2
+            </a>
+          </div>
+        </div>
+      )}
+
+      <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5 sm:right-5 sm:bottom-5">
+        <div
+          className={`flex flex-col items-end gap-2.5 transition-all duration-200 ${
+            panel ? "pointer-events-none translate-y-3 opacity-0" : ""
+          }`}
         >
-          <IkonWa />
-        </a>
+          <a
+            href={wa(site.wa1, PESAN)}
+            target="_blank"
+            rel="noopener"
+            tabIndex={panel ? -1 : 0}
+            aria-label="Chat WhatsApp 1"
+            title="WhatsApp 1"
+            className="grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-ink-950/20 transition-transform hover:-translate-y-0.5"
+          >
+            <IkonWa />
+          </a>
+          <a
+            href={wa(site.wa2, PESAN)}
+            target="_blank"
+            rel="noopener"
+            tabIndex={panel ? -1 : 0}
+            aria-label="Chat WhatsApp 2"
+            title="WhatsApp 2"
+            className="grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-ink-950/20 transition-transform hover:-translate-y-0.5"
+          >
+            <IkonWa />
+          </a>
+        </div>
+
         <button
           type="button"
-          tabIndex={buka ? 0 : -1}
-          onClick={() => {
-            setBuka(false);
-            setChat(true);
-          }}
-          aria-label="Buka chat di situs"
-          title="Chat konsultasi"
-          className="grid size-12 place-items-center rounded-full bg-ink-950 text-white shadow-lg shadow-ink-950/20 transition-transform hover:-translate-y-0.5"
+          onClick={() => setPanel((v) => !v)}
+          aria-expanded={panel}
+          aria-label={panel ? "Tutup chat" : "Buka chat"}
+          title={panel ? "Tutup" : "Chat konsultasi"}
+          className={`grid size-14 place-items-center rounded-full text-white shadow-xl shadow-ink-950/25 transition-colors hover:-translate-y-0.5 active:scale-95 ${
+            panel ? "bg-ink-800" : "bg-ink-950"
+          }`}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.6-4.9A8.4 8.4 0 1 1 21 11.5Z" />
-          </svg>
+          {panel ? <IkonX size={20} /> : <IkonChat />}
         </button>
       </div>
-
-      <button
-        type="button"
-        onClick={() => (chat ? setChat(false) : setBuka((v) => !v))}
-        aria-expanded={buka || chat}
-        aria-label={buka || chat ? "Tutup semua chat" : "Buka pilihan chat"}
-        className={`grid size-14 place-items-center rounded-full text-white shadow-xl shadow-ink-950/25 transition-colors hover:-translate-y-0.5 active:scale-95 ${
-          buka || chat ? "bg-ink-800" : "bg-ink-950"
-        }`}
-      >
-        {buka || chat ? (
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        ) : (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
-            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.6-4.9A8.4 8.4 0 1 1 21 11.5Z" />
-          </svg>
-        )}
-      </button>
-    </div>
+    </>
   );
 }
