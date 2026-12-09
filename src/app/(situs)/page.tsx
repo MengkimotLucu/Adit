@@ -256,43 +256,6 @@ export default function Home() {
       </section>
 
       <Ulasan />
-
-      <section className="relative isolate overflow-hidden bg-ink-950 grain">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/img/cand1.jpg"
-          alt=""
-          aria-hidden
-          className="absolute inset-0 -z-10 size-full object-cover object-[70%_60%] opacity-40"
-        />
-        <div className="absolute inset-0 -z-10 bg-ink-950/80" aria-hidden />
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-24" data-reveal>
-          <div>
-            <h2 className="max-w-[24ch] text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.06] tracking-tight text-balance text-white">
-              Alamatmu masuk jangkauan? Tanya saja.
-            </h2>
-            <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-white/65">
-              Dua nomor sales aktif tiap hari, 08.00–21.00 WIB. Dibalas orang.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={wa(site.wa1, "Halo, mau cek coverage XL Home di Bandung.")}
-              target="_blank"
-              rel="noopener"
-              className="rounded-xl bg-xl-lime px-6 py-3.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-xl-lime-deep"
-            >
-              WhatsApp
-            </a>
-            <a
-              href="/coverage"
-              className="rounded-xl border border-white/25 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-white/60"
-            >
-              Lihat area layanan
-            </a>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }
