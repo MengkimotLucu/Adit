@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { banding, rupiah, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,6 +14,15 @@ export default function Banding() {
     <>
       <main className="bg-ink-900 text-white">
         <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+          <Link
+            href="/"
+            className="mb-8 inline-flex items-center gap-1.5 text-sm text-white/60 transition-colors hover:text-white"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Kembali
+          </Link>
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-xl-lime">Perbandingan</p>
           <h1 className="mt-3 max-w-[22ch] text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.05] tracking-tight text-balance">
             Rp 254.190 dapat 250 Mbps. Di tempat lain, uang segitu dapat berapa?
