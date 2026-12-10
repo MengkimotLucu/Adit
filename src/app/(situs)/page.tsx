@@ -12,9 +12,9 @@ const TANDA = [
 
 const LOGO = [
   { nama: "Bos Pengering", src: "/brand/bos-pengering.png", gradient: { from: "#fbbf24", via: "#f97316", to: "#9a3412" } },
-  { nama: "Zahara Tour & Travel", src: "/brand/zahara-tour.webp", gradient: { from: "#93c5fd", via: "#2563eb", to: "#1e3a8a" } },
+  { nama: "Pahala Wisata Tour & Travel", src: "/brand/pahala-wisata.png", gradient: { from: "#d9c76a", via: "#1d4d3e", to: "#0f3327" } },
   { nama: "Gemoy Coin", src: "/brand/gemoy-coin.png", gradient: { from: "#fda4af", via: "#f43f5e", to: "#9f1239" } },
-  { nama: "Kuno Bakery", src: "/brand/kimo-bakery.jpg", gradient: { from: "#fcd34d", via: "#b45309", to: "#451a03" } },
+  { nama: "Kuno Bakery", src: "/brand/kuno-bakery.jpg", gradient: { from: "#fcd34d", via: "#b45309", to: "#451a03" } },
 ];
 
 const LANGKAH = [
