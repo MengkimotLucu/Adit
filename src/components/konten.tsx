@@ -153,7 +153,7 @@ export function DaftarPaket() {
       <div className="mt-16">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/20 pb-4" data-reveal>
           <h3 className="text-xl font-semibold tracking-tight text-white">Area bebas · di luar cluster</h3>
-          <p className="text-xs text-white/55">Biaya pasang menyesuaikan hasil survei</p>
+          
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {bebas.map((p) => (

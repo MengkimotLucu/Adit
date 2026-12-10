@@ -63,7 +63,7 @@ export default function CekForm({ opsiPaket }: Props) {
             minLength={2}
             maxLength={60}
             autoComplete="name"
-            placeholder="Nama penerima tagihan"
+            placeholder="Nama Calon Pelanggan"
             className={input}
           />
         </label>

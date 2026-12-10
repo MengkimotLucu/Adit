@@ -10,10 +10,13 @@ const PESAN = "Halo, mau cek coverage XL Home di Bandung.";
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Halo, saya Rian dari sales XL Home Bandung. Mau pasang di alamat mana? Saya cek dulu jalur fiber-nya sudah masuk atau belum.",
+    "Halo, saya Adit dari sales XL Home Bandung. Mau pasang di alamat mana? Saya cek dulu jalur fiber-nya sudah masuk atau belum.",
 };
 
 const QUICK = ["Cek coverage alamat saya", "Beda paket 250 dan 300?", "Biaya pasangnya berapa?"];
+
+/** Balasan arahkan ke WA = penanda kartu "lanjut di WhatsApp" muncul. */
+const ADA_WA = /whatsapp/i;
 
 const IkonWa = ({ size = 22 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -34,8 +37,8 @@ const IkonX = ({ size = 18 }: { size?: number }) => (
 );
 
 /**
- * Widget chat: satu tombol bulat. Klik = keluar panel chatbot di situs + 2 WA.
- * Tombol berubah jadi X dan menutup semuanya.
+ * Widget chat: satu tombol bulat. WA hanya muncul di dalam panel, dan hanya
+ * setelah bot tidak mampu menjawab atau pelanggan minta pasang cepat.
  */
 export default function ChatWidget() {
   const [panel, setPanel] = useState(false);
@@ -44,6 +47,8 @@ export default function ChatWidget() {
   const [sibuk, setSibuk] = useState(false);
   const [idObrolan] = useState(() => (typeof crypto !== "undefined" ? crypto.randomUUID() : undefined));
   const bawah = useRef<HTMLDivElement>(null);
+  const riset = useRef<AbortController | null>(null);
+  const tawarkanWa = pesan.some((m) => m.role === "assistant" && ADA_WA.test(m.content));
 
   useEffect(() => {
     if (panel) bawah.current?.scrollIntoView({ block: "end" });
@@ -57,15 +62,21 @@ export default function ChatWidget() {
       const baru: Msg[] = [...pesan, { role: "user", content: t }];
       setPesan(baru);
       setSibuk(true);
+      riset.current?.abort();
+      const ac = new AbortController();
+      riset.current = ac;
       try {
         const r = await fetch("/api/chat", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ messages: baru, conversationId: idObrolan }),
+          signal: ac.signal,
         });
         const d = await r.json();
         setPesan((m) => [...m, { role: "assistant", content: d.reply ?? "Coba kirim ulang." }]);
       } catch {
+        // Request lama yang dibatalkan saat kirim berikutnya: abaikan.
+        if (ac.signal.aborted) return;
         setPesan((m) => [...m, { role: "assistant", content: "Koneksi terganggu. Coba lagi sebentar." }]);
       } finally {
         setSibuk(false);
@@ -84,7 +95,7 @@ export default function ChatWidget() {
         >
           <header className="flex items-start justify-between gap-3 border-b border-ink-950/8 px-4 py-3">
             <div>
-              <p className="text-sm font-semibold text-ink-950">Rian, sales XL Home</p>
+              <p className="text-sm font-semibold text-ink-950">Adit, sales XL Home</p>
               <p className="mt-0.5 text-xs text-ink-600">Biasanya balas dalam hitungan menit</p>
             </div>
             <button
@@ -110,7 +121,7 @@ export default function ChatWidget() {
                 {m.content}
               </p>
             ))}
-            {sibuk && <p className="text-xs text-ink-500">Rian sedang menulis...</p>}
+            {sibuk && <p className="text-xs text-ink-500">Adit sedang menulis...</p>}
             {pesan.length === 1 && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {QUICK.map((q) => (
@@ -154,57 +165,31 @@ export default function ChatWidget() {
             </button>
           </form>
 
-          <div className="flex gap-2 border-t border-ink-950/8 px-3 py-2.5">
-            <a
-              href={wa(site.wa1, PESAN)}
-              target="_blank"
-              rel="noopener"
-              className="flex-1 rounded-full bg-[#25D366]/10 py-2 text-center text-xs font-medium text-[#128C7E] hover:bg-[#25D366]/20"
-            >
-              Lanjut di WhatsApp 1
-            </a>
-            <a
-              href={wa(site.wa2, PESAN)}
-              target="_blank"
-              rel="noopener"
-              className="flex-1 rounded-full bg-[#25D366]/10 py-2 text-center text-xs font-medium text-[#128C7E] hover:bg-[#25D366]/20"
-            >
-              Lanjut di WhatsApp 2
-            </a>
-          </div>
+          {tawarkanWa && (
+            <div className="border-t border-ink-950/8 px-3 py-3">
+              <p className="mb-2 text-[11px] leading-relaxed text-ink-600">
+                Butuh jawaban pasti atau mau langsung dipasang? Chat sales.
+              </p>
+              <div className="flex gap-2">
+                {[site.wa1, site.wa2].map((n, i) => (
+                  <a
+                    key={n}
+                    href={wa(n, PESAN)}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#25D366] py-2.5 text-center text-xs font-semibold text-white hover:bg-[#1ebe5b]"
+                  >
+                    <IkonWa size={15} />
+                    WhatsApp {i + 1}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
-      <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5 sm:right-5 sm:bottom-5">
-        <div
-          className={`flex flex-col items-end gap-2.5 transition-all duration-200 ${
-            panel ? "pointer-events-none translate-y-3 opacity-0" : ""
-          }`}
-        >
-          <a
-            href={wa(site.wa1, PESAN)}
-            target="_blank"
-            rel="noopener"
-            tabIndex={panel ? -1 : 0}
-            aria-label="Chat WhatsApp 1"
-            title="WhatsApp 1"
-            className="grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-ink-950/20 transition-transform hover:-translate-y-0.5"
-          >
-            <IkonWa />
-          </a>
-          <a
-            href={wa(site.wa2, PESAN)}
-            target="_blank"
-            rel="noopener"
-            tabIndex={panel ? -1 : 0}
-            aria-label="Chat WhatsApp 2"
-            title="WhatsApp 2"
-            className="grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-ink-950/20 transition-transform hover:-translate-y-0.5"
-          >
-            <IkonWa />
-          </a>
-        </div>
-
+      <div className="fixed right-4 bottom-4 z-40 sm:right-5 sm:bottom-5">
         <button
           type="button"
           onClick={() => setPanel((v) => !v)}

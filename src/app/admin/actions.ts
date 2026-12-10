@@ -59,8 +59,24 @@ export async function hapusLead(id: string) {
   });
 }
 
-export async function simpanPengaturan(formData: FormData) {
+export async function simpanAkun(formData: FormData) {
   if (!supabaseSiap()) return;
+  const supabase = await requireUser();
+  const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+
+  // ponytail: minimal 8 karakter gaya Supabase. Aturan menengah ditangani Supabase sendiri.
+  if (password && password.length < 8) redirect("/admin/akun?error=pendek");
+  if (!email && !password) redirect("/admin/akun");
+
+  const { error } = await supabase.auth.updateUser({
+    ...(email ? { email } : {}),
+    ...(password ? { password } : {}),
+  });
+  redirect(error ? "/admin/akun?error=gagal" : "/admin/akun?ok=1");
+}
+
+export async function simpanPengaturan(formData: FormData) {  if (!supabaseSiap()) return;
   const supabase = await requireUser();
   await supabase.from("settings").upsert(
     {

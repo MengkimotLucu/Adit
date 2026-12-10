@@ -1,6 +1,7 @@
 import { coverage, site, wa } from "@/lib/site";
 import CekAlamat from "@/components/cek-alamat";
-import { DaftarPaket, JsonLd, Ulasan } from "@/components/konten";
+import { DaftarPaket, JsonLd } from "@/components/konten";
+import { MarqueeLogoScroller } from "@/components/ui/marquee-logo-scroller";
 
 const TANDA = [
   ["24 jam", "Daftar pagi, sore teknisi sudah di depan pagar.", "Pasang dijadwalkan setelah coverage lolos, bukan besok pagi baru dicek."],
@@ -9,19 +10,11 @@ const TANDA = [
   ["Fiber ke ONT", "Kabel optik, bukan modem yang bergantung sinyal.", "Hujan deras, kecepatan tetap sama."],
 ];
 
-const CERITA = [
-  {
-    kutip:
-      "Di Cigadung saya langganan provider lain 3 tahun, kabelnya putus tiap hujan. Tim XL survei Selasa, pasang Rabu pagi, sore sudah dipakai meeting.",
-    nama: "Rizky",
-    detail: "Spark 300 · Cigadung",
-  },
-  {
-    kutip:
-      "Kos anak saya di Jatinangor sempat ditolak provider lain, katanya jalur penuh. Di sini dicek dulu per nomor rumah, ternyata bisa.",
-    nama: "Bu Yanti",
-    detail: "Spark Starter 20 · Jatinangor",
-  },
+const LOGO = [
+  { nama: "Bos Pengering", src: "/brand/bos-pengering.png", gradient: { from: "#fbbf24", via: "#f97316", to: "#9a3412" } },
+  { nama: "Zahara Tour & Travel", src: "/brand/zahara-tour.webp", gradient: { from: "#93c5fd", via: "#2563eb", to: "#1e3a8a" } },
+  { nama: "Gemoy Coin", src: "/brand/gemoy-coin.png", gradient: { from: "#fda4af", via: "#f43f5e", to: "#9f1239" } },
+  { nama: "Kuno Bakery", src: "/brand/kimo-bakery.jpg", gradient: { from: "#fcd34d", via: "#b45309", to: "#451a03" } },
 ];
 
 const LANGKAH = [
@@ -172,41 +165,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CERITA PELANGGAN: kartu miring, satu besar */}
-      <section className="border-b border-ink-950/10 bg-white">
-        <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+      {/* TESTIMONI: logo klien, marquee menyambung ke section Area */}
+      <section className="bg-paper pb-4 pt-16 lg:pt-20">
+        <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-[46ch]" data-reveal>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Cerita pemasangan</p>
-            <h2 className="mt-3 text-display font-semibold text-balance text-ink-950">
-              Bukan karena murah, tapi karena akhirnya tidak putus
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Dipercaya bisnis lokal</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink-950">
+              Brand yang internetnya jalan terus pakai XL Home
             </h2>
           </div>
+        </div>
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
-            {CERITA.map((c, i) => (
-              <figure
-                key={c.nama}
-                data-reveal
-                data-delay={i * 0.08}
-                className={`relative flex flex-col justify-between rounded-3xl p-8 transition-transform duration-500 hover:-translate-y-1 lg:p-10 ${
-                  i === 0 ? "bg-ink-950 text-white lg:row-span-2" : "border border-ink-950/12 bg-paper text-ink-900"
-                } ${i === 1 ? "rotate-[0.4deg]" : ""}`}
-              >
-                <span className={`text-5xl leading-none ${i === 0 ? "text-xl-lime" : "text-xl-lime"}`} aria-hidden>“</span>
-                <blockquote className={`mt-3 text-[17px] leading-relaxed lg:text-[19px] ${i === 0 ? "text-white/85" : "text-ink-800"}`}>
-                  {c.kutip}
-                </blockquote>
-                <figcaption className={`mt-8 text-[13px] ${i === 0 ? "text-white/45" : "text-ink-500"}`}>
-                  <span className={`font-semibold ${i === 0 ? "text-white" : "text-ink-950"}`}>{c.nama}</span> · {c.detail}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+        <div className="mx-auto mt-8 max-w-6xl px-5" data-reveal>
+          <MarqueeLogoScroller logos={LOGO.map((l) => ({ src: l.src, alt: l.nama, gradient: l.gradient }))} />
         </div>
       </section>
 
       {/* COVERAGE ringkas */}
-      <section className="border-b border-ink-950/10 bg-paper">
+      <section className="border-b border-ink-950/10 bg-paper pt-10 pb-20 lg:pt-12 lg:pb-28">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16 lg:py-28">
           <div data-reveal>
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Area</p>
@@ -266,8 +242,6 @@ export default function Home() {
           </p>
         </div>
       </section>
-
-      <Ulasan />
     </main>
   );
 }

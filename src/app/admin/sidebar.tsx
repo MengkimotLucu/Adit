@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, MessagesSquare, MapPinned, Bot, LogOut, Menu, X, ExternalLink } from "lucide-react";
+import { BarChart3, MessagesSquare, MapPinned, Bot, LogOut, Menu, X, ExternalLink, UserCog } from "lucide-react";
 
 const GROUPS = [
   {
@@ -17,7 +17,10 @@ const GROUPS = [
   },
   {
     label: "Pengaturan",
-    items: [{ href: "/admin/chatbot", label: "Chatbot", icon: Bot }],
+    items: [
+      { href: "/admin/chatbot", label: "Chatbot", icon: Bot },
+      { href: "/admin/akun", label: "Akun admin", icon: UserCog },
+    ],
   },
 ];
 

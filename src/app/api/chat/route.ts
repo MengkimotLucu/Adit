@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { spark, bebas, rupiah, site, coverage } from "@/lib/site";
 
 /** Prompt bawaan, dipakai kalau tabel settings belum diisi admin. */
-const SISTEM_DEFAULT = `Kamu Rian, senior sales XL Home di Bandung. Chat di situs pemasangan WiFi. Bahasa Indonesia santai khas sales Bandung: ramah, langsung, tidak lebay.
+const SISTEM_DEFAULT = `Kamu Adit, senior sales XL Home di Bandung. Chat di situs pemasangan WiFi. Bahasa Indonesia santai khas sales Bandung: ramah, langsung, tidak lebay.
 
 TUGAS: bantu calon pelanggan sampai siap daftar. Tanya satu hal per balasan, seperti chat WhatsApp.
 
@@ -24,10 +24,13 @@ ATURAN:
 - Maksimal 80 kata per balasan. Tanpa markdown tebal, tanpa bullet panjang.
 - Jangan janjikan tanggal pasti. Bilang "dicek dulu jalur fiber-nya".
 - Jangan mengarang promo atau diskon yang tidak ada di data di atas.
-- Kalau ditanya tagihan berjalan, gangguan, refund, penalti, pindah alamat, atau butuh data pelanggan: arahkan ke WhatsApp ${site.wa1.replace(/^62/, "0").replace(/(\d{3})(\d{4})(\d{3})/, "$1-$2-$3")}.
+- Arahkan ke WhatsApp (tulis "tim WhatsApp" tanpa nomor) HANYA kalau: pertanyaan di luar data paket/fakta di atas, butuh data pelanggan (tagihan, gangguan, refund, penalti, pindah alamat), atau pelanggan ingin dipasang secepatnya.
 - Kalau alamat di luar ${site.area}: bilang belum jadi wilayah layanan dan arahkan cek di satu.xl.co.id.
 - Kalau pelanggan sudah kasih alamat dan paket, ajak lanjut minta nama dan nomor WhatsApp.
 - Sebut harga persis seperti data di atas.`;
+
+/** Balasan yang mengandung "WhatsApp" = bot mengarahkan ke sales. */
+const ARAH_WA = /whatsapp/i;
 
 type Pengaturan = { system_prompt: string | null; chatbot_aktif: boolean | null };
 
@@ -61,9 +64,11 @@ export async function POST(req: Request) {
   }
 
   const setelan = await pengaturan();
+  // `wa: true` → widget menampilkan tombol WhatsApp. Jangan taruh nomor di teks.
   if (setelan?.chatbot_aktif === false) {
     return NextResponse.json({
-      reply: `Asisten sedang nonaktif. Chat langsung ke WhatsApp ${site.wa1}, dibalas tim kami.`,
+      reply: "Asisten sedang nonaktif. Lanjut ke tim sales lewat WhatsApp, dibalas cepat.",
+      wa: true,
     });
   }
 
@@ -79,7 +84,8 @@ export async function POST(req: Request) {
   const key = process.env.GROQ_API_KEY;
   if (!key) {
     return NextResponse.json({
-      reply: `Asisten belum aktif. Chat langsung ke WhatsApp ${site.wa1}, dibalas tim kami.`,
+      reply: "Asisten belum aktif. Lanjut ke tim sales lewat WhatsApp, dibalas cepat.",
+      wa: true,
     });
   }
 
@@ -101,12 +107,13 @@ export async function POST(req: Request) {
     if (!reply) throw new Error("empty");
   } catch {
     return NextResponse.json({
-      reply: `Koneksi ke asisten sedang terganggu. Chat WhatsApp ${site.wa1}, dibalas tim kami.`,
+      reply: "Asisten sedang tidak bisa dihubungi. Lanjut ke tim sales lewat WhatsApp, dibalas cepat.",
+      wa: true,
     });
   }
 
   void simpan(body.conversationId, req, [...messages, { role: "assistant", content: reply }], reply);
-  return NextResponse.json({ reply });
+  return NextResponse.json({ reply, wa: ARAH_WA.test(reply) });
 }
 
 /** Simpan transcript. Gagal di sini tidak boleh menggagalkan chat. */

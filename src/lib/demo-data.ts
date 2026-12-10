@@ -13,7 +13,7 @@ export const demoChat = [
     pesanTerakhir: "Ngaruh ga sih kalau beda 250 sama 300 Mbps?",
     balasan: "Untuk 3-4 orang, 250 Mbps umumnya sudah cukup. 300 Mbps masuk kalau ada streaming 4K serentak dan WFH.",
     transcript: [
-      { role: "assistant", content: "Halo, saya Rian dari sales XL Home Bandung. Mau pasang di alamat mana?" },
+      { role: "assistant", content: "Halo, saya Adit dari sales XL Home Bandung. Mau pasang di alamat mana?" },
       { role: "user", content: "Ngaruh ga sih kalau beda 250 sama 300 Mbps?" },
       { role: "assistant", content: "Untuk 3-4 orang, 250 Mbps umumnya sudah cukup. 300 Mbps masuk kalau ada streaming 4K serentak dan WFH." },
     ],

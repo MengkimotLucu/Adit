@@ -50,12 +50,11 @@ export const coverage: { wilayah: string; kecamatan: string[] }[] = [
   { wilayah: "Kab. Bandung", kecamatan: ["Baleendah", "Bojongsoang", "Cileunyi", "Dayeuhkolot", "Katapang", "Margaasih", "Margahayu", "Rancaekek", "Soreang"] },
   { wilayah: "Cimahi", kecamatan: ["Cimahi Utara", "Cimahi Tengah", "Cimahi Selatan"] },
   { wilayah: "Bandung Barat", kecamatan: ["Batujajar", "Lembang", "Ngamprah", "Padalarang", "Parongpong"] },
-  { wilayah: "Sumedang", kecamatan: ["Cimanggung", "Jatinangor", "Tanjungsari"] },
 ];
 
 /** Tabel banding. Angka dari situs resmi masing-masing operator, harga belum termasuk PPN. */
 export const banding = [
-  { nama: "XL Home", kecepatan: "250 Mbps", harga: 229_000, ppn: true, pasang: "Gratis", fup: "Tanpa FUP" },
+  { nama: "XL Home", kecepatan: "250 Mbps", harga: 254_000, ppn: true, pasang: "Gratis", fup: "Tanpa FUP" },
   { nama: "IndiHome", kecepatan: "50 Mbps", harga: 230_000, ppn: false, pasang: "Rp 150.000", fup: "Ada FUP" },
   { nama: "MyRepublic", kecepatan: "100 Mbps", harga: 233_100, ppn: true, pasang: "Gratis", fup: "Tanpa FUP" },
   { nama: "Biznet Home", kecepatan: "50 Mbps", harga: 250_000, ppn: false, pasang: "Rp 250.000", fup: "FUP besar" },
@@ -64,7 +63,7 @@ export const banding = [
 export const faq: { t: string; j: string }[] = [
   {
     t: "Berapa biaya pasang WiFi XL Home di Bandung?",
-    j: "Rp 0 untuk semua paket SPARK area perumahan dan cluster. Paket Starter 20 Mbps satu-satunya yang menambah Rp 100.000. Di area bebas, biaya pasang menyesuaikan hasil survei dan kami kabari angkanya sebelum kamu setuju.",
+    j: "Rp 0 untuk semua paket SPARK area perumahan dan cluster. Paket Starter 20 Mbps satu-satunya yang menambah Rp 100.000. Di area bebas.",
   },
   {
     t: "Berapa total yang saya bayar bulan pertama?",

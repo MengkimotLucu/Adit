@@ -4,7 +4,7 @@ import { coverage, site, wa } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Area Layanan WiFi XL Home Bandung Raya",
   description:
-    "Wilayah pemasangan fiber XL Home di Bandung Raya: Kota Bandung, Kab. Bandung, Cimahi, Bandung Barat, dan Sumedang. Cek apakah jalur fiber lewat alamatmu.",
+    "Wilayah pemasangan fiber XL Home di Bandung Raya: Kota Bandung, Kab. Bandung, Cimahi, dan Bandung Barat. Cek apakah jalur fiber lewat alamatmu.",
   alternates: { canonical: `${site.url}/coverage` },
 };
 
