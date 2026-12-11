@@ -93,3 +93,19 @@ export async function ubahStatusProspek(id: string, status: string): Promise<Has
   revalidatePath("/admin/prospek");
   return { ok: true, pesan: "" };
 }
+
+/** Status coverage diisi manual dari hasil cek sistem XL HOME, bukan dari skor OSM. */
+export async function ubahCoverage(id: string, coverage: string): Promise<HasilImpor> {
+  if (!supabaseSiap()) return { ok: true, pesan: "" };
+  const supabase = await klien();
+  await supabase
+    .from("prospek")
+    .update({
+      coverage_status: coverage,
+      coverage_checked_at: coverage === "belum" ? null : new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id);
+  revalidatePath("/admin/prospek");
+  return { ok: true, pesan: "" };
+}

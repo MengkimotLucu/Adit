@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, MessageCircle, ChevronLeft, Check, CheckCheck, Send, MoreVertical, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Search, MessageCircle, ChevronLeft, Check, CheckCheck, Send, MoreVertical, Sparkles, Trash2 } from "lucide-react";
 import { site, wa } from "@/lib/site";
+import { hapusPercakapan } from "../actions";
 import type { Percakapan } from "./page";
 
 const jam = (iso: string) =>
@@ -24,17 +26,26 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
   const [cari, setCari] = useState("");
   const [draft, setDraft] = useState("");
   const [lokal, setLokal] = useState<Record<string, { role: string; content: string }[]>>({});
+  const [terhapus, setTerhapus] = useState<string[]>([]);
+  const router = useRouter();
+  const terlihat = daftar.filter((c) => !terhapus.includes(c.id));
 
   const hasil = useMemo(() => {
     const q = cari.trim().toLowerCase();
-    if (!q) return daftar;
-    return daftar.filter(
+    if (!q) return terlihat;
+    return terlihat.filter(
       (c) => c.id.toLowerCase().includes(q) || (c.pesanTerakhir ?? "").toLowerCase().includes(q),
     );
-  }, [cari, daftar]);
+  }, [cari, terlihat]);
 
-  const aktif = daftar.find((c) => c.id === terpilih) ?? null;
+  const aktif = terlihat.find((c) => c.id === terpilih) ?? null;
   const thread = aktif ? [...aktif.transcript, ...(lokal[aktif.id] ?? [])] : [];
+
+  function hapus(id: string) {
+    if (!window.confirm("Hapus percakapan ini? Tidak bisa dibatalkan.")) return;
+    setTerhapus((s) => [...s, id]);
+    void hapusPercakapan(id).then(() => router.refresh());
+  }
 
   function kirim() {
     if (!aktif || !draft.trim()) return;
@@ -78,11 +89,11 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
           {hasil.map((c) => {
             const on = c.id === terpilih;
             return (
-              <li key={c.id}>
+              <li key={c.id} className="group flex items-stretch border-b border-ink-950/5">
                 <Link
                   href={`/admin/chat?c=${c.id}`}
                   aria-current={on ? "true" : undefined}
-                  className={`flex items-start gap-3 border-b border-ink-950/5 px-3 py-3 transition-colors ${
+                  className={`flex min-w-0 flex-1 items-start gap-3 border-b border-ink-950/5 px-3 py-3 transition-colors ${
                     on ? "bg-ink-950/6" : "hover:bg-ink-950/3"
                   }`}
                 >
@@ -99,6 +110,9 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
                     <span className="mt-0.5 block truncate text-xs text-ink-500">{c.pesanTerakhir ?? "—"}</span>
                   </span>
                 </Link>
+                <button type="button" onClick={() => hapus(c.id)} aria-label="Hapus percakapan" title="Hapus percakapan" className="px-3 text-ink-400 hover:bg-red-50 hover:text-red-700">
+                  <Trash2 size={15} />
+                </button>
               </li>
             );
           })}
@@ -131,11 +145,11 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
                 {inisial(aktif.id)}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-ink-950">Pengunjung {aktif.id.slice(0, 6)}</p>
+                <p className="truncate text-sm font-medium text-ink-950">{aktif.telepon ? `+${aktif.telepon}` : `Pengunjung ${aktif.id.slice(0, 6)}`}</p>
                 <p className="text-[11px] text-ink-500">chatbot · {tanggal(aktif.waktu)}</p>
               </div>
               <a
-                href={wa(site.wa1, `Halo, lanjut soal percakapan dengan ${aktif.id.slice(0, 8)}.`)}
+                href={aktif.telepon ? `https://wa.me/${aktif.telepon}?text=${encodeURIComponent(`Halo, menindaklanjuti chat Anda: ${aktif.pesanTerakhir ?? "XL Home"}`)}` : wa(site.wa1, `Halo, lanjut soal percakapan dengan ${aktif.id.slice(0, 8)}.`)}
                 target="_blank"
                 rel="noopener"
                 className="hidden h-8 items-center gap-1.5 rounded-lg bg-[#25D366] px-3 text-[11px] font-semibold text-white hover:brightness-95 sm:flex"

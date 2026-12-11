@@ -2,20 +2,25 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { site, wa } from "@/lib/site";
 
 const NAV = [
   { href: "/harga", label: "Harga" },
   { href: "/coverage", label: "Area" },
+  { href: "/wilayah", label: "Wilayah" },
   { href: "/faq", label: "FAQ" },
-];
+  { href: "/tentang", label: "Sales" },
+] as const;
 
 export default function Nav() {
   const [kecil, setKecil] = useState(false);
-  const [buka, setBuka] = useState(false);
   const path = usePathname();
   const router = useRouter();
+  // Menu mobile tertutup saat rute berganti tanpa setState di dalam effect.
+  const [bukaUntuk, setBukaUntuk] = useState<string | null>(null);
+  const buka = bukaUntuk === path;
 
   useEffect(() => {
     let frame = 0;
@@ -36,8 +41,6 @@ export default function Nav() {
     };
   }, []);
 
-  useEffect(() => setBuka(false), [path]);
-
   useEffect(() => {
     for (const href of new Set([...NAV.map((n) => n.href), "/"])) router.prefetch(href);
   }, [router]);
@@ -55,7 +58,7 @@ export default function Nav() {
             : "max-w-6xl rounded-none border border-transparent bg-transparent"
         }`}
       >
-        <a href="/" className="flex items-center gap-2.5 py-(--nav-py)" aria-label="XL Home Bandung">
+        <Link href="/" className="flex items-center gap-2.5 py-(--nav-py)" aria-label="XL Home Bandung">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/xl-home.svg"
@@ -68,18 +71,18 @@ export default function Nav() {
           <span className="text-(length:--nav-label) font-medium text-ink-700 transition-[font-size] duration-500">
             Bandung
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-(--nav-gap) md:flex" aria-label="Navigasi utama">
           {NAV.map((n) => (
-            <a
+            <Link
               key={n.href}
               href={n.href}
               aria-current={path === n.href ? "page" : undefined}
               className="text-sm text-ink-700 transition-colors hover:text-ink-950 aria-[current=page]:font-semibold aria-[current=page]:text-ink-950"
             >
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -94,7 +97,7 @@ export default function Nav() {
 
         <button
           type="button"
-          onClick={() => setBuka((v) => !v)}
+          onClick={() => setBukaUntuk(buka ? null : path)}
           aria-expanded={buka}
           aria-label={buka ? "Tutup menu" : "Buka menu"}
           className="ml-auto grid size-10 shrink-0 place-items-center rounded-lg text-ink-950 sm:ml-0 md:hidden"
@@ -106,15 +109,15 @@ export default function Nav() {
       {buka && (
         <nav className="border-t border-ink-950/8 bg-paper px-5 py-3 md:hidden" aria-label="Navigasi mobile">
           {NAV.map((n) => (
-            <a
+            <Link
               key={n.href}
               href={n.href}
-              onClick={() => setBuka(false)}
+              onClick={() => setBukaUntuk(null)}
               aria-current={path === n.href ? "page" : undefined}
               className="block rounded-lg px-2 py-3 text-sm text-ink-800 hover:bg-ink-950/5 aria-[current=page]:font-semibold aria-[current=page]:text-ink-950"
             >
               {n.label}
-            </a>
+            </Link>
           ))}
           <a
             href={wa(site.wa1, "Halo, mau cek coverage XL Home di Bandung.")}

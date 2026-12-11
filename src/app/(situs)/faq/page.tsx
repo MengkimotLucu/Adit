@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { faq, site, wa } from "@/lib/site";
+import Kembali from "@/components/kembali";
 
 export const metadata: Metadata = {
   title: "Pertanyaan Umum Pasang WiFi XL Home Bandung",
@@ -26,6 +27,7 @@ export default function Faq() {
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-[0.65fr_1.35fr] lg:gap-16 lg:py-28">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">FAQ</p>
+          <Kembali />
             <h1 className="mt-3 text-display font-semibold text-ink-950">Yang paling sering ditanya</h1>
             <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-ink-600">
               Belum terjawab? Chat sales, dibalas orang.

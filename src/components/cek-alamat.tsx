@@ -6,6 +6,7 @@ export default function CekAlamat() {
     id: p.id,
     label: `${p.nama} · ${p.mbps} Mbps · ${rupiah(p.harga)}${p.lama}`,
   }));
+  const wilayah = coverage.flatMap((c) => c.kecamatan.map((k) => ({ kecamatan: k, wilayah: c.wilayah })));
 
   return (
     <section id="cek" className="scroll-mt-20 bg-paper-2/50">
@@ -16,10 +17,10 @@ export default function CekAlamat() {
             Kirim alamat, kami bilang bisa atau tidak
           </h2>
           <p className="mt-5 max-w-[44ch] text-[15px] leading-relaxed text-ink-600">
-            Tidak ada survei berbayar dan tidak ada paksaan. Kalau jalur fiber belum sampai ke
-            rumahmu, kamu tidak bayar apa pun. Cek dulu—kalau fiber belum sampai, kami pasang
-            pakai FWA (Fixed Wireless Access), internet lewat wireless. Jadi tetap bisa online
-            tanpa nunggu fiber. Kami cuma kabari perkiraan waktunya.
+            Tidak ada survei berbayar dan tidak ada paksaan. Kirim alamat, kami cek apakah jalur
+            fiber XL Home lewat di depan rumahmu. Kalau belum, kami kabari di titik mana hambatannya
+            dan apakah ada opsi FWA 5G di alamat itu. FWA bukan pengganti otomatis fiber: perangkat,
+            kecepatan, dan harganya berbeda, jadi baru kami tawarkan setelah ketersediaannya dicek.
           </p>
           <ul className="mt-7 space-y-3 text-sm text-ink-700">
             {["Cek coverage tanpa biaya", "Jadwal pasang kamu yang pilih", "Harga dikunci sebelum daftar"].map((t) => (
@@ -37,7 +38,7 @@ export default function CekAlamat() {
         </div>
 
         <div data-reveal>
-          <CekForm opsiPaket={opsiPaket} />
+          <CekForm opsiPaket={opsiPaket} wilayah={wilayah} />
         </div>
       </div>
     </section>

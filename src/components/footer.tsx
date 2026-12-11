@@ -5,6 +5,8 @@ const HALAMAN = [
   { href: "/coverage", label: "Area layanan" },
   { href: "/banding", label: "Bandingkan operator" },
   { href: "/faq", label: "Pertanyaan umum" },
+  { href: "/ganti-first-media", label: "Pindah dari First Media" },
+  { href: "/tentang", label: "Tentang sales" },
 ];
 
 const IkonWA = () => (
@@ -32,10 +34,10 @@ export default function Footer() {
           <div className="flex flex-col gap-6 border-b border-white/15 pb-10 sm:gap-8 sm:pb-12 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.18em] text-xl-lime uppercase">
-                Sales resmi · Bandung Raya
+                Sales resmi XL HOME · Bandung Raya
               </p>
               <p className="mt-4 max-w-[22ch] text-[clamp(1.6rem,3.4vw,2.6rem)] leading-[1.08] font-semibold tracking-tight text-balance">
-                Mau pasang minggu ini? Teknisi bisa survei besok.
+                Mau pasang minggu ini? Kirim alamat, jalur fibernya saya cek dulu.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2.5 sm:gap-3">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DaftarPaket } from "@/components/konten";
 import { site, wa } from "@/lib/site";
+import Kembali from "@/components/kembali";
 
 export const metadata: Metadata = {
   title: "Harga Paket WiFi XL Home Bandung",
@@ -14,6 +15,7 @@ export default function Harga() {
     <>
       <main className="bg-ink-950 text-white">
         <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+          <Kembali gelap />
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-xl-lime">Harga</p>
           <h1 className="mt-3 max-w-[20ch] text-display font-semibold text-balance">
             Harga yang kamu bayar, bukan harga promo

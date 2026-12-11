@@ -13,6 +13,7 @@ export type Percakapan = {
   waktu: string;
   pesanTerakhir: string | null;
   balasan: string | null;
+  telepon: string | null;
   transcript: { role: string; content: string }[];
 };
 
@@ -25,7 +26,7 @@ export default async function Chat({ searchParams }: { searchParams: Promise<{ c
     const supabase = await supabaseServer();
     const { data } = await supabase
       .from("chat_messages")
-      .select("conversation_id,last_message,last_reply,transcript,created_at")
+      .select("conversation_id,last_message,last_reply,transcript,created_at,customer_phone")
       .order("created_at", { ascending: false })
       .limit(200);
 
@@ -42,12 +43,13 @@ export default async function Chat({ searchParams }: { searchParams: Promise<{ c
           waktu: String(r.created_at),
           pesanTerakhir: (r.last_message as string | null) ?? null,
           balasan: (r.last_reply as string | null) ?? null,
+          telepon: (r.customer_phone as string | null) ?? null,
           transcript: tr,
         },
       ];
     });
   } else {
-    daftar = demoChat;
+    daftar = demoChat.map((c) => ({ ...c, telepon: null }));
   }
 
   return <Inbox daftar={daftar} terpilih={c ?? daftar[0]?.id ?? null} />;

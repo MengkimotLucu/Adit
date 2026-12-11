@@ -2,8 +2,8 @@
 
 export const demoLeads = [
   { id: "l1", nama: "Rizky Maulana", wa: "6281234567890", alamat: "Jl. Cihampelas No. 112, Coblong, Kota Bandung", paket: "Spark 250", sumber: "form", status: "baru", created_at: "2026-12-07T09:42:00Z" },
-  { id: "l2", nama: "Dewi Kartika", wa: "6285678901234", alamat: "Cluster Grand Setiabudi Blok C4, Bandung", paket: "Spark Starter", sumber: "chatbot", status: "dihubungi", created_at: "2026-12-07T04:15:00Z" },
-  { id: "l3", nama: "Bambang S.", wa: "6281723456789", alamat: "Griya Cimahi Asri, Cimahi Utara", paket: "Spark 600", sumber: "form", status: "closing", created_at: "2026-12-06T16:05:00Z" },
+  { id: "l2", nama: "Dewi Kartika", wa: "6285678901234", alamat: "Cluster Grand Setiabudi Blok C4, Bandung", paket: "Spark 250", sumber: "chatbot", status: "dihubungi", created_at: "2026-12-07T04:15:00Z" },
+  { id: "l3", nama: "Bambang S.", wa: "6281723456789", alamat: "Griya Cimahi Asri, Cimahi Utara", paket: "Spark 500", sumber: "form", status: "closing", created_at: "2026-12-06T16:05:00Z" },
 ];
 
 export const demoChat = [

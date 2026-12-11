@@ -1,6 +1,16 @@
 import { NextResponse } from "next/server";
 
-type Lead = { nama?: string; wa?: string; alamat?: string; paket?: string; sumber?: string };
+type Lead = {
+  nama?: string;
+  wa?: string;
+  alamat?: string;
+  paket?: string;
+  sumber?: string;
+  kecamatan?: string;
+  maps?: string;
+};
+
+const http = (u: string | null) => (u && /^https?:\/\//i.test(u) ? u.slice(0, 200) : null);
 
 export async function POST(req: Request) {
   let lead: Lead;
@@ -38,6 +48,8 @@ export async function POST(req: Request) {
       paket: (lead.paket ?? "").slice(0, 40) || null,
       sumber: (lead.sumber ?? "web").slice(0, 40),
       status: "baru",
+      kecamatan: (lead.kecamatan ?? "").trim().slice(0, 40) || null,
+      maps_url: http(lead.maps ?? null),
     }),
   });
 

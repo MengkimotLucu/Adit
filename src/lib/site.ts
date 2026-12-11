@@ -20,6 +20,8 @@ export type Paket = {
   harga: number;
   lama: string;
   instalasi: string;
+  /** Harga promo sebelum PPN 11%, seperti tertulis di website XL. Dipakai untuk transparansi. */
+  hargaSebelumPpn?: number;
   unggulan?: boolean;
   untuk: string;
   perangkat: string;
@@ -27,19 +29,19 @@ export type Paket = {
 
 /** Perumahan / cluster pakai SPARK. Harga sudah termasuk PPN. */
 export const spark: Paket[] = [
-  { id: "spark-starter", nama: "Spark Starter", mbps: 20, harga: 205_000, lama: "/bulan", instalasi: "+ pasang Rp 100.000", untuk: "Kos atau kamar sewa, 2–3 perangkat", perangkat: "2–3 perangkat" },
-  { id: "spark-250", nama: "Spark 250", mbps: 250, harga: 254_190, lama: "/bulan", instalasi: "Pasang gratis", unggulan: true, untuk: "Streaming 4K dua TV, kerja dari rumah", perangkat: "Hingga 10 perangkat" },
-  { id: "spark-300", nama: "Spark 300", mbps: 300, harga: 262_290, lama: "/bulan", instalasi: "Pasang gratis", untuk: "Keluarga besar, banyak layar berjalan bersamaan", perangkat: "Hingga 12 perangkat" },
-  { id: "spark-400", nama: "Spark 400", mbps: 400, harga: 333_000, lama: "/bulan", instalasi: "Pasang gratis", untuk: "Gaming, upload konten, CCTV online", perangkat: "Hingga 14 perangkat" },
-  { id: "spark-600", nama: "Spark 600", mbps: 600, harga: 555_000, lama: "/bulan", instalasi: "Pasang gratis", untuk: "Rumah tiga lantai, banyak perangkat pintar", perangkat: "Hingga 20 perangkat" },
-  { id: "spark-1000", nama: "Spark 1000", mbps: 1000, harga: 999_000, lama: "/bulan", instalasi: "Pasang gratis", untuk: "Gigabit penuh, home office, kreator video", perangkat: "20+ perangkat" },
+  // Ponytail: hanya paket dan harga resmi yang sudah diverifikasi ditampilkan; tambah lagi saat materi resmi tersedia.
+  { id: "spark-250", nama: "Spark 250", mbps: 250, harga: 254_190, hargaSebelumPpn: 229_000, lama: "/bulan", instalasi: "Pasang gratis", unggulan: true, untuk: "Streaming 4K dua TV, kerja dari rumah", perangkat: "Hingga 10 perangkat" },
+  { id: "spark-300", nama: "Spark 300", mbps: 300, harga: 265_290, hargaSebelumPpn: 239_000, lama: "/bulan", instalasi: "Pasang gratis", untuk: "Keluarga besar, banyak layar berjalan bersamaan", perangkat: "Hingga 12 perangkat" },
+  { id: "spark-400", nama: "Spark 400", mbps: 400, harga: 331_890, hargaSebelumPpn: 299_000, lama: "/bulan", instalasi: "Pasang gratis", untuk: "Gaming, upload konten, CCTV online", perangkat: "Hingga 14 perangkat" },
+  { id: "spark-500", nama: "Spark 500", mbps: 500, harga: 442_890, hargaSebelumPpn: 399_000, lama: "/bulan", instalasi: "Pasang gratis", untuk: "Rumah dengan banyak perangkat dan streaming bersamaan", perangkat: "Hingga 16 perangkat" },
+  { id: "spark-1000", nama: "Spark 1000", mbps: 1000, harga: 997_890, hargaSebelumPpn: 899_000, lama: "/bulan", instalasi: "Pasang gratis", untuk: "Gigabit penuh, home office, kreator video", perangkat: "20+ perangkat" },
 ];
 
 /** Area bebas, di luar cluster. Biaya pasang mengikuti hasil survei. */
 export const bebas: Paket[] = [
   { id: "bebas-100", nama: "Area bebas 100", mbps: 100, harga: 243_090, lama: "/bulan", instalasi: "Pasang sesuai survei", untuk: "Rumah non-cluster, gang, kampung kota", perangkat: "Hingga 8 perangkat" },
-  { id: "bebas-3in1-50", nama: "3+1 bulan 50 Mbps", mbps: 50, harga: 721_000, lama: "/4 bulan", instalasi: "Termasuk PPN 11%", unggulan: true, untuk: "Bayar di muka, tanpa tagihan tiap bulan", perangkat: "Hingga 6 perangkat" },
-  { id: "bebas-3in1-100", nama: "3+1 bulan 100 Mbps", mbps: 100, harga: 876_900, lama: "/4 bulan", instalasi: "Termasuk PPN 11%", untuk: "Bayar di muka, kecepatan dua kali lipat", perangkat: "Hingga 8 perangkat" },
+  { id: "bebas-3in1-50", nama: "3+1 bulan 50 Mbps", mbps: 50, harga: 721_500, hargaSebelumPpn: 650_000, lama: "/4 bulan", instalasi: "Termasuk PPN 11%", unggulan: true, untuk: "Bayar di muka, tanpa tagihan tiap bulan", perangkat: "Hingga 6 perangkat" },
+  { id: "bebas-3in1-100", nama: "3+1 bulan 100 Mbps", mbps: 100, harga: 876_900, hargaSebelumPpn: 790_000, lama: "/4 bulan", instalasi: "Termasuk PPN 11%", untuk: "Bayar di muka, kecepatan dua kali lipat", perangkat: "Hingga 8 perangkat" },
 ];
 
 export const rupiah = (n: number) => "Rp " + n.toLocaleString("id-ID");
@@ -52,18 +54,28 @@ export const coverage: { wilayah: string; kecamatan: string[] }[] = [
   { wilayah: "Bandung Barat", kecamatan: ["Batujajar", "Lembang", "Ngamprah", "Padalarang", "Parongpong"] },
 ];
 
-/** Tabel banding. Angka dari situs resmi masing-masing operator, harga belum termasuk PPN. */
+/** Tabel banding. Semua harga setelah PPN. Tanggal cek: 11 Des 2026. */
+// Ponytail: angka operator lain bisa berubah; perbarui tanggal setiap kali dicek ulang.
 export const banding = [
-  { nama: "XL Home", kecepatan: "250 Mbps", harga: 254_000, ppn: true, pasang: "Gratis", fup: "Tanpa FUP" },
-  { nama: "IndiHome", kecepatan: "50 Mbps", harga: 230_000, ppn: false, pasang: "Rp 150.000", fup: "Ada FUP" },
-  { nama: "MyRepublic", kecepatan: "100 Mbps", harga: 233_100, ppn: true, pasang: "Gratis", fup: "Tanpa FUP" },
-  { nama: "Biznet Home", kecepatan: "50 Mbps", harga: 250_000, ppn: false, pasang: "Rp 250.000", fup: "FUP besar" },
+  { nama: "XL Home", kecepatan: "250 Mbps", harga: 254_190, ppn: true, pasang: "Gratis", fup: "Tanpa FUP" },
+  { nama: "XL Home", kecepatan: "100 Mbps", harga: 243_090, ppn: true, pasang: "Gratis", fup: "Tanpa FUP" },
+  { nama: "Indosat HiFi", kecepatan: "100 Mbps", harga: 220_890, ppn: true, pasang: "Gratis + router", fup: "Tanpa FUP" },
+  { nama: "Indosat HiFi", kecepatan: "300 Mbps", harga: 331_890, ppn: true, pasang: "Gratis + router", fup: "Tanpa FUP" },
+  { nama: "Biznet Home", kecepatan: "100 Mbps", harga: 277_500, ppn: true, pasang: "Musim Rp 250.000", fup: "Ada FUP" },
+  { nama: "IndiHome", kecepatan: "50 Mbps", harga: 255_300, ppn: true, pasang: "Sesuai promo", fup: "Ada FUP" },
 ];
+
+export const bandingCatatan = {
+  tanggal: "11 Desember 2026",
+  sumber: "Halaman harga resmi masing-masing operator dan halaman promo kota Bandung.",
+  catatan:
+    "MyRepublic tidak ditampilkan karena harga per paket hanya muncul setelah cek lokasi, jadi tidak bisa dibandingkan adil dari halaman publik.",
+};
 
 export const faq: { t: string; j: string }[] = [
   {
     t: "Berapa biaya pasang WiFi XL Home di Bandung?",
-    j: "Rp 0 untuk semua paket SPARK area perumahan dan cluster. Paket Starter 20 Mbps satu-satunya yang menambah Rp 100.000. Di area bebas.",
+    j: "Gratis Rp 0 untuk paket SPARK 250 Mbps ke atas di area perumahan dan cluster. Di area bebas, biaya pasang mengikuti hasil survei dan kami sebutkan angkanya sebelum kamu setuju.",
   },
   {
     t: "Berapa total yang saya bayar bulan pertama?",
@@ -71,7 +83,7 @@ export const faq: { t: string; j: string }[] = [
   },
   {
     t: "Instalasi 24 jam itu benar?",
-    j: "Setelah coverage lolos dan data lengkap, teknisi dijadwalkan maksimal 24 jam. Kamu pilih slot pagi 09.00–12.00 atau sore 13.00–17.00. Kalau jalur fiber belum sampai depan rumah, kami kabari perkiraan waktunya sebelum kamu daftar.",
+    j: "Setelah coverage lolos dan data registrasi lengkap, teknisi dijadwalkan. XL Home menargetkan maksimal 24 jam, tapi tanggalnya tetap tergantung kapasitas teknisi di alamatmu. Kalau jalur fiber belum sampai depan rumah, saya kabari perkiraan waktunya sebelum kamu mendaftar.",
   },
   {
     t: "Ada FUP-nya?",
@@ -100,5 +112,17 @@ export const faq: { t: string; j: string }[] = [
   {
     t: "Bisa untuk CCTV dan smart home?",
     j: "Bisa. Upload simetris membuat kamera online dan backup tidak tersendat. Untuk lima kamera plus perangkat pintar, paket 250 Mbps ke atas lebih aman.",
+  },
+  {
+    t: "Kenapa harga di situs ini beda dengan website XL Home?",
+    j: "Website XL Home menampilkan harga sebelum PPN. Contoh Spark 250 tertulis Rp 229.000, lalu ditambah PPN 11% menjadi Rp 254.190. Situs ini menampilkan angka setelah PPN supaya kamu tahu tagihan akhirnya bukan angka yang lebih kecil di layar.",
+  },
+  {
+    t: "Saya dicek fiber belum tersedia. Bisa pakai FWA?",
+    j: "Bisa, tapi bukan otomatis. FWA 5G memakai perangkat dan jaringan yang berbeda dari fiber, dan tidak semua alamat yang lolos fiber juga lolos FWA. Kalau alamatmu belum terjangkau fiber, kami cek dulu ketersediaan FWA di titik itu. Kecepatan dan harga FWA mengikuti paket yang benar-benar tersedia, bukan paket fiber.",
+  },
+  {
+    t: "Saya pelanggan First Media, apa yang harus saya cek sebelum pindah?",
+    j: "Tanyakan dulu ke sistem XL apakah alamatmu masih berada dalam masa tunggu setelah layanan lama berhenti. Pada sebagian kasus, berhenti lalu daftar ulang di alamat yang sama bisa tertunda karena data pelanggan lama belum bersih. Jangan putus langganan lama sebelum hasil pengecekan keluar.",
   },
 ];

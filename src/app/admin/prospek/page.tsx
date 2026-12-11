@@ -17,6 +17,7 @@ export type ProspekBaris = {
   status: string;
   skor: number | null;
   skor_catatan: string | null;
+  coverage_status?: string | null;
 };
 
 const PER_HALAMAN = 25;
@@ -43,7 +44,7 @@ export default async function ProspekPage({
 
     let query = supabase
       .from("prospek")
-      .select("id,osm_id,nama,jenis,wilayah,status,skor,skor_catatan", { count: "exact" })
+      .select("id,osm_id,nama,jenis,wilayah,status,skor,skor_catatan,coverage_status", { count: "exact" })
       .order("created_at", { ascending: false })
       .order("id")
       .range(dari, dari + PER_HALAMAN - 1);
@@ -62,8 +63,9 @@ export default async function ProspekPage({
       <header>
         <h1 className="text-xl font-semibold text-ink-950">Prospek perumahan</h1>
         <p className="mt-1 max-w-[72ch] text-sm leading-relaxed text-ink-600">
-          Ditarik dari OpenStreetMap (perumahan/cluster/apartemen ber-nama di Bandung Raya). Skor
-          kelayakan dihitung dari jarak ke kawasan lindung, sungai, dan jalan tol — bukan izin resmi.
+          Ditarik dari OpenStreetMap (perumahan/cluster/apartemen ber-nama di Bandung Raya). Risiko
+          akses dihitung dari jarak ke kawasan lindung, sungai, dan jalan tol. Itu bukan coverage
+          XL HOME dan bukan izin resmi. Status coverage diisi manual setelah dicek ke sistem XL.
           Data © kontributor OpenStreetMap, ODbL.
         </p>
       </header>

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { spark, bebas, rupiah, site, coverage } from "@/lib/site";
-
+import { normalHp } from "@/lib/hp";
 /** Prompt bawaan, dipakai kalau tabel settings belum diisi admin. */
 const SISTEM_DEFAULT = `Kamu Adit, senior sales XL Home di Bandung. Chat di situs pemasangan WiFi. Bahasa Indonesia santai khas sales Bandung: ramah, langsung, tidak lebay.
 
@@ -27,11 +27,16 @@ ATURAN:
 - Arahkan ke WhatsApp (tulis "tim WhatsApp" tanpa nomor) HANYA kalau: pertanyaan di luar data paket/fakta di atas, butuh data pelanggan (tagihan, gangguan, refund, penalti, pindah alamat), atau pelanggan ingin dipasang secepatnya.
 - Kalau alamat di luar ${site.area}: bilang belum jadi wilayah layanan dan arahkan cek di satu.xl.co.id.
 - Kalau pelanggan sudah kasih alamat dan paket, ajak lanjut minta nama dan nomor WhatsApp.
+- Kalau pelanggan memberikan nomor HP, ucapkan terima kasih dan arahkan lanjut ke WhatsApp. Jangan ulangi nomor di jawaban.
 - Sebut harga persis seperti data di atas.`;
+
 
 /** Balasan yang mengandung "WhatsApp" = bot mengarahkan ke sales. */
 const ARAH_WA = /whatsapp/i;
 
+/** Nomor HP apa pun di balasan bot diganti penanda; widget yang merakit tautan. */
+const NOMOR = /(?:\+?62|0)8[1-9][0-9]{6,11}(?!\d)/g;
+const bersihNomor = (t: string) => t.replace(NOMOR, "tim WhatsApp");
 type Pengaturan = { system_prompt: string | null; chatbot_aktif: boolean | null };
 
 /** Baca settings dari Supabase. Gagal → pakai default, chat tetap jalan. */
@@ -112,9 +117,22 @@ export async function POST(req: Request) {
     });
   }
 
-  void simpan(body.conversationId, req, [...messages, { role: "assistant", content: reply }], reply);
-  return NextResponse.json({ reply, wa: ARAH_WA.test(reply) });
+  // Nomor dari pengunjung: valid → tombol WhatsApp jadi tautan langsung dengan pesan terisi.
+  // Nomor gadungan → tegaskan sekali, jangan tawarkan WhatsApp dulu.
+  const masuk = messages.findLast((m) => m.role === "user")?.content ?? "";
+  const hp = normalHp(masuk);
+  const adaNomor = messages.some((m) => m.role === "user" && /(?:\+?62|0)8[1-9][0-9]{6,11}(?!\d)/.test(m.content));
+  if (!hp && adaNomor) {
+    const paksa = "Nomor itu sepertinya tidak aktif. Tolong kirim nomor WhatsApp yang benar (contoh 0812…), biar tim bisa menghubungi.";
+    return NextResponse.json({ reply: paksa, wa: false });
+  }
+
+  reply = bersihNomor(reply);
+  void simpan(body.conversationId, req, [...messages, { role: "assistant", content: reply }], reply, hp);
+  return NextResponse.json({ reply, wa: ARAH_WA.test(reply), ...(hp && { hp, pesan: PESAN }) });
 }
+
+const PESAN = "Halo, mau pasang XL Home. Lanjutkan percakapan dari chatbot.";
 
 /** Simpan transcript. Gagal di sini tidak boleh menggagalkan chat. */
 async function simpan(
@@ -122,6 +140,7 @@ async function simpan(
   req: Request,
   messages: { role: string; content: string }[],
   reply: string,
+  hp: string | null,
 ) {
   const url = process.env.SUPABASE_URL;
   const svc = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -140,6 +159,7 @@ async function simpan(
         transcript: messages,
         last_message: messages.findLast?.((m) => m.role === "user")?.content ?? messages.at(-1)?.content ?? null,
         last_reply: reply,
+        customer_phone: hp,
         user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
       }),
     });

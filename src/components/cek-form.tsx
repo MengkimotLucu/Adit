@@ -3,11 +3,14 @@
 import { useState } from "react";
 import { site, wa } from "@/lib/site";
 
-type Props = { opsiPaket: { id: string; label: string }[] };
+type Props = {
+  opsiPaket: { id: string; label: string }[];
+  wilayah: { kecamatan: string; wilayah: string }[];
+};
 
-type State = "idle" | "kirim" | "ok" | "nomor" | "alamat";
+type State = "idle" | "kirim" | "ok" | "nomor" | "alamat" | "gagal";
 
-export default function CekForm({ opsiPaket }: Props) {
+export default function CekForm({ opsiPaket, wilayah }: Props) {
   const [status, setStatus] = useState<State>("idle");
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -22,24 +25,27 @@ export default function CekForm({ opsiPaket }: Props) {
     if (data.alamat.trim().length < 12) return setStatus("alamat");
 
     setStatus("kirim");
+    const paket = opsiPaket.find((p) => p.id === data.paket)?.label ?? "belum tentu, minta rekomendasi";
+    const pesan = `Halo, mau pasang XL Home.\nNama: ${data.nama}\nAlamat: ${data.alamat}\nKecamatan: ${data.kecamatan || "-"}\nMaps: ${data.maps || "-"}\nPaket: ${paket}`;
+    let leadTersimpan = false;
     try {
-      await fetch("/api/lead", {
+      const r = await fetch("/api/lead", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...data, sumber: "cek-coverage" }),
       });
+      leadTersimpan = r.ok;
     } catch {
-      // API mati tidak boleh memblokir pelanggan; WA tetap jadi jalur utama
+      // WhatsApp tetap bisa dipakai meski penyimpanan lead gagal
     }
 
-    const paket = opsiPaket.find((p) => p.id === data.paket)?.label ?? "belum tentu, minta rekomendasi";
-    window.open(
-      wa(site.wa1, `Halo, mau pasang XL Home.\nNama: ${data.nama}\nAlamat: ${data.alamat}\nPaket: ${paket}`),
-      "_blank",
-      "noopener",
-    );
-    setStatus("ok");
-    form.reset();
+    const popup = window.open(wa(site.wa1, pesan), "_blank", "noopener");
+    if (!leadTersimpan) {
+      setStatus("gagal");
+      return;
+    }
+    setStatus(popup ? "ok" : "gagal");
+    if (popup) form.reset();
   };
 
   const input =
@@ -89,11 +95,38 @@ export default function CekForm({ opsiPaket }: Props) {
           required
           rows={2}
           maxLength={220}
-          placeholder="Jalan, nomor rumah, kelurahan, kecamatan, patokan"
+          placeholder="Jalan, nomor rumah, kelurahan, patokan"
           aria-invalid={status === "alamat"}
           className={`${input} resize-none`}
         />
       </label>
+
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <label className="block">
+          <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-ink-500">Kecamatan</span>
+          <select name="kecamatan" defaultValue="" className={input}>
+            <option value="">Pilih kecamatan</option>
+            {wilayah.map((w) => (
+              <option key={`${w.wilayah}-${w.kecamatan}`} value={w.kecamatan}>
+                {w.kecamatan} ({w.wilayah})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-ink-500">
+            Titik lokasi <span className="font-normal normal-case tracking-normal text-ink-400">(opsional)</span>
+          </span>
+          <input
+            name="maps"
+            type="url"
+            inputMode="url"
+            maxLength={200}
+            placeholder="Tempel link Google Maps"
+            className={input}
+          />
+        </label>
+      </div>
 
       <label className="mt-5 block">
         <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-ink-500">Paket yang diminati</span>
@@ -121,6 +154,19 @@ export default function CekForm({ opsiPaket }: Props) {
         <p role="status" className="mt-3 rounded-lg bg-xl-teal/10 px-3 py-2 text-xs text-ink-900">
           Terkirim. Lanjutkan chat di WhatsApp yang barusan terbuka.
         </p>
+      )}
+      {status === "gagal" && (
+        <div role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          <p>Chat WhatsApp belum tentu terbuka. Kalau tidak, tekan tombol di bawah dan kirim pesan yang sama.</p>
+          <a
+            href={wa(site.wa1, "Halo, mau pasang XL Home. Alamat saya:")}
+            target="_blank"
+            rel="noopener"
+            className="mt-2 inline-flex rounded-lg bg-ink-950 px-3 py-2 font-semibold text-white"
+          >
+            Buka WhatsApp manual
+          </a>
+        </div>
       )}
       {status === "nomor" && (
         <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">

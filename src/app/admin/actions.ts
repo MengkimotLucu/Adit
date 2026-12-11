@@ -47,9 +47,17 @@ async function denganDB(kerja: (s: Awaited<ReturnType<typeof supabaseServer>>) =
   revalidatePath("/admin/pesan");
 }
 
-export async function ubahStatus(id: string, status: string) {
+export async function ubahStatus(id: string, status: string, formData?: FormData) {
+  const alasan = String(formData?.get("alasan") ?? "").trim().slice(0, 60);
   await denganDB(async (s) => {
-    await s.from("leads").update({ status }).eq("id", id);
+    await s
+      .from("leads")
+      .update({
+        status,
+        ...(status === "batal" && alasan ? { alasan_batal: alasan } : {}),
+        ...(status === "terpasang" ? { terpasang_at: new Date().toISOString() } : {}),
+      })
+      .eq("id", id);
   });
 }
 
@@ -57,6 +65,12 @@ export async function hapusLead(id: string) {
   await denganDB(async (s) => {
     await s.from("leads").delete().eq("id", id);
   });
+}
+
+export async function hapusPercakapan(id: string) {
+  if (!supabaseSiap() || !/^[a-zA-Z0-9-]{1,100}$/.test(id)) return;  const supabase = await requireUser();
+  await supabase.from("chat_messages").delete().eq("conversation_id", id);
+  revalidatePath("/admin/chat");
 }
 
 export async function simpanAkun(formData: FormData) {

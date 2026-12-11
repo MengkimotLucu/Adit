@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site, wa } from "@/lib/site";
 
-type Msg = { role: "user" | "assistant"; content: string };
+type Msg = { role: "user" | "assistant"; content: string; hp?: string; pesan?: string };
 
 const PESAN = "Halo, mau cek coverage XL Home di Bandung.";
 
@@ -73,7 +73,7 @@ export default function ChatWidget() {
           signal: ac.signal,
         });
         const d = await r.json();
-        setPesan((m) => [...m, { role: "assistant", content: d.reply ?? "Coba kirim ulang." }]);
+        setPesan((m) => [...m, { role: "assistant", content: d.reply ?? "Coba kirim ulang.", ...(d.hp && { hp: d.hp, pesan: d.pesan }) }]);
       } catch {
         // Request lama yang dibatalkan saat kirim berikutnya: abaikan.
         if (ac.signal.aborted) return;
@@ -110,7 +110,7 @@ export default function ChatWidget() {
 
           <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4">
             {pesan.map((m, i) => (
-              <p
+              <div
                 key={i}
                 className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                   m.role === "assistant"
@@ -119,7 +119,12 @@ export default function ChatWidget() {
                 }`}
               >
                 {m.content}
-              </p>
+                {m.hp && (
+                  <a href={`https://wa.me/${site.wa1}?text=${encodeURIComponent(m.pesan ?? PESAN)}`} target="_blank" rel="noopener" className="mt-2 flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] py-2 text-center text-xs font-semibold text-white">
+                    <IkonWa size={15} /> Lanjut di WhatsApp
+                  </a>
+                )}
+              </div>
             ))}
             {sibuk && <p className="text-xs text-ink-500">Adit sedang menulis...</p>}
             {pesan.length === 1 && (

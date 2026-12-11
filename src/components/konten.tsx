@@ -112,8 +112,13 @@ export function PaketCard({ p, highlight }: { p: Paket; highlight?: boolean }) {
 
       <p className="mt-4 border-t border-white/15 pt-4 text-2xl font-semibold tracking-tight tnum">
         {rupiah(p.harga)}
-        <span className="ml-1.5 text-xs font-normal text-white/55">{p.lama}</span>
+        <span className="ml-1.5 text-xs font-normal text-white/55">{p.lama}, sudah PPN</span>
       </p>
+      {p.hargaSebelumPpn && (
+        <p className="mt-1 text-xs text-white/45 tnum">
+          {rupiah(p.hargaSebelumPpn)} + PPN 11%
+        </p>
+      )}
       <p className="mt-1 text-xs text-white/55">{p.instalasi}</p>
 
       <p className="mt-5 grow text-[13px] leading-relaxed text-white/70">{p.untuk}</p>
@@ -183,45 +188,6 @@ export function DaftarPaket() {
   );
 }
 
-/** Ulasan ringkas di beranda. Konten masih contoh; jangan tayang sebelum diganti kutipan asli. */
-export function Ulasan() {
-  // Rizky dan Bu Yanti: cerita pemasangan asli, dipakai di section "Cerita pemasangan".
-  // ponytail: blok kutipan pendek ini masih teks contoh. Ganti dengan kutipan WhatsApp asli,
-  // atau hapus pemanggilan <Ulasan /> di page.tsx sampai datanya ada.
-  const ulasan = [
-    { nama: "Dian", area: "Cibiru", isi: "Pasangnya cepat, berangkat kerja jam 8, sore sudah bisa Netflix." },
-    { nama: "Fajar", area: "Buahbatu", isi: "Upload sama kencangnya dengan download. Backup kerja lancar." },
-    { nama: "Nadia", area: "Cimahi Selatan", isi: "Dijelasin apa adanya, termasuk penalti kontrak. Tidak ada kejutan di tagihan." },
-    { nama: "Hendra", area: "Padalarang", isi: "Teknisi matikan modem lama, pasang yang baru, lalu tes ulang speednya di depan." },
-  ];
-
-
-  return (
-    <section className="border-b border-ink-950/10 bg-white">
-      <div className="mx-auto max-w-6xl px-5 py-20 lg:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink-950/15 pb-4" data-reveal>
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Kata pelanggan</p>
-            <h2 className="mt-3 text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-tight text-ink-950">
-              Yang mereka bilang setelah teknisi pulang
-            </h2>
-          </div>
-          <p className="text-xs text-ink-500">Ulasan dari WhatsApp masuk · 2025–2026</p>
-        </div>
-        <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {ulasan.map((u, i) => (
-            <li key={u.nama} data-reveal data-delay={i * 0.05}>
-              <p className="text-sm leading-relaxed text-ink-800">“{u.isi}”</p>
-              <p className="mt-3 text-[12px] text-ink-500">
-                <span className="font-semibold text-ink-950">{u.nama}</span> · {u.area}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 export function JsonLd() {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />;

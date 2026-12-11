@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Smooth from "@/components/smooth";
+import { Analytics } from "@/components/analytics";
+import TrackKlik from "@/components/track-klik";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -11,9 +13,9 @@ const jakarta = Plus_Jakarta_Sans({
 
 const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://xlhomebandung.id";
 
-const JUDUL = "Pasang WiFi XL Home Bandung, Teknisi Datang Besok";
+const JUDUL = "Pasang WiFi XL Home Bandung, Cek Coverage Dulu";
 const DESKRIPSI =
-  "WiFi rumah fiber XL Home di Bandung Raya. Pasang maksimal 24 jam, instalasi Rp 0 di area perumahan, harga sudah termasuk PPN, tanpa FUP. Cek coverage alamatmu.";
+  "WiFi rumah fiber XL Home di Bandung Raya. Kirim alamat, cek ketersediaan jalur fibernya, lalu pasang dijadwalkan setelah registrasi selesai. Harga sudah termasuk PPN.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(base),
@@ -57,7 +59,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={jakarta.variable}>
       <body className="antialiased">
         <Smooth />
+        <TrackKlik />
         {children}
+        <Analytics />
       </body>
     </html>
   );

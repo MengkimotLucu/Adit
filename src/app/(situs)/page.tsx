@@ -4,8 +4,8 @@ import { DaftarPaket, JsonLd } from "@/components/konten";
 import { MarqueeLogoScroller } from "@/components/ui/marquee-logo-scroller";
 
 const TANDA = [
-  ["24 jam", "Daftar pagi, sore teknisi sudah di depan pagar.", "Pasang dijadwalkan setelah coverage lolos, bukan besok pagi baru dicek."],
-  ["Tanpa FUP", "100 Mbps tanggal 1, 100 Mbps tanggal 30.", "Tidak ada kuota yang menyusut di tengah bulan."],
+  ["Jadwal jelas", "Slot pasang dipilih setelah coverage lolos.", "Tanggal dan jam dari teknisi, bukan 'besok pagi pastinya'."],
+  ["Tanpa FUP", "100 Mbps tanggal 1, 100 Mbps tanggal 30.", "Kuota fiber tidak menyusut di tengah bulan. FWA mengikuti paket wireless yang tersedia."],
   ["PPN sudah masuk", "Rp 254.190. Itu tagihan final.", "Bukan 'mulai dari'. Tidak ada biaya aktivasi nyelip."],
   ["Fiber ke ONT", "Kabel optik, bukan modem yang bergantung sinyal.", "Hujan deras, kecepatan tetap sama."],
 ];
@@ -48,16 +48,17 @@ export default function Home() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-xl-lime opacity-75" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-xl-lime" />
               </span>
-              Sales resmi · Bandung Raya
+              Adit · Sales resmi XL HOME Bandung Raya
             </p>
 
             <h1 style={{ animationDelay: "0.08s" }} className="stagger mt-7 max-w-[16ch] text-display font-semibold text-balance text-white">
-              Pasang WiFi XL Home Bandung, besok sudah nyala
+              Pasang WiFi XL Home Bandung, cek alamat dulu
             </h1>
 
-            <p style={{ animationDelay: "0.16s" }} className="stagger mt-8 max-w-[46ch] text-[15px] leading-relaxed text-white/75 sm:text-base">
-              Fiber XL Home buat rumah dan cluster di Bandung Raya. Daftar hari ini, teknisi datang
-              besok. Pasang Rp 0, harga sudah termasuk PPN, dan kecepatannya tidak turun di akhir bulan.
+            <p style={{ animationDelay: "0.16s" }} className="stagger mt-6 max-w-[46ch] text-[15px] leading-relaxed text-white/75 sm:text-base">
+              Fiber XL Home buat rumah dan cluster di Bandung Raya. Kirim alamat dulu, kami cek jalur
+              fibernya. Kalau tersedia, pasang dijadwalkan setelah registrasi selesai. Pasang Rp 0 di
+              area perumahan, harga sudah termasuk PPN, dan kecepatannya tidak turun di akhir bulan.
             </p>
 
             <div style={{ animationDelay: "0.24s" }} className="stagger mt-9 flex flex-wrap items-center gap-3">
@@ -104,7 +105,7 @@ export default function Home() {
             </div>
             <dl className="mt-6 flex gap-8 border-t border-white/15 pt-5">
               {[
-                ["24 jam", "Instalasi"],
+                ["1–2 jam", "Pasang"],
                 ["Rp 0", "Pasang"],
                 ["08–21", "Jam balas"],
               ].map(([k, v]) => (
@@ -221,8 +222,8 @@ export default function Home() {
             Dari chat sampai internet nyala
           </h2>
           <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-ink-600" data-reveal data-delay={0.05}>
-            Rata-rata selesai dalam satu hari kerja. Kalau lebih, biasanya karena izin gedung,
-            bukan karena teknisinya.
+            Jadwal pasang menyesuaikan coverage dan ketersediaan teknisi. Kalau lebih lama dari
+            perkiraan, biasanya karena izin gedung atau penambahan kapasitas ODP.
           </p>
           <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {LANGKAH.map(([t, d], i) => (

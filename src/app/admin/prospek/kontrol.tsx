@@ -3,10 +3,13 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { DownloadCloud, Loader2, Gauge, Search, ChevronLeft, ChevronRight } from "lucide-react";
-import { imporOSM, cekZonasiProspek, cekSemuaZonasi, ubahStatusProspek, type HasilImpor } from "./actions";
+import { imporOSM, cekZonasiProspek, cekSemuaZonasi, ubahStatusProspek, ubahCoverage, type HasilImpor } from "./actions";
 import type { ProspekBaris } from "./page";
 
 const STATUS = ["belum_dikunjungi", "sudah_dikunjungi", "berminat", "tidak_minat"] as const;
+
+// Diisi manual oleh sales setelah cek ke sistem XL HOME. Bukan hasil skor OSM.
+const COVERAGE = ["belum", "fiber", "fwa", "tidak"] as const;
 
 type Props = {
   prospek: ProspekBaris[];
@@ -119,14 +122,15 @@ export default function Kontrol({ prospek, total, halaman, perHalaman, cari, sta
               <th scope="col" className="px-4 py-3 font-medium">Nama perumahan</th>
               <th scope="col" className="px-4 py-3 font-medium">Wilayah</th>
               <th scope="col" className="px-4 py-3 font-medium">Jenis</th>
-              <th scope="col" className="px-4 py-3 font-medium">Skor layak</th>
+              <th scope="col" className="px-4 py-3 font-medium">Risiko akses</th>
+              <th scope="col" className="px-4 py-3 font-medium">Coverage XL</th>
               <th scope="col" className="px-4 py-3 font-medium">Status</th>
             </tr>
           </thead>
           <tbody>
             {prospek.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-sm text-ink-500">
+                <td colSpan={6} className="px-4 py-10 text-center text-sm text-ink-500">
                   {total === 0 ? "Belum ada prospek. Tekan “Impor dari OpenStreetMap”." : "Tidak ada yang cocok dengan filter."}
                 </td>
               </tr>
@@ -163,6 +167,21 @@ export default function Kontrol({ prospek, total, halaman, perHalaman, cari, sta
                       Hitung
                     </button>
                   )}
+                </td>
+                <td className="px-4 py-3">
+                  <select
+                    defaultValue={p.coverage_status ?? "belum"}
+                    disabled={pending}
+                    onChange={(e) => jalankan(() => ubahCoverage(p.id, e.target.value), p.id)}
+                    className="h-8 rounded-md border border-ink-950/12 bg-white px-2 text-[11px] capitalize text-ink-800"
+                    aria-label={`Coverage ${p.nama}`}
+                  >
+                    {COVERAGE.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
                 </td>
                 <td className="px-4 py-3">
                   <select
