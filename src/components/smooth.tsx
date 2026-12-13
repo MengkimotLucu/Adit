@@ -14,7 +14,17 @@ export default function Smooth() {
     }
 
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ duration: 1.05, lerp: 0.11 });
+    // Lenis membajak wheel/drag. Beri jalan: carousel geser, elemen [data-lenis-prevent],
+    // dan scroll-di-dalam (modal/panel lebih tinggi dari layar) tetap native.
+    const lenis = new Lenis({
+      duration: 1.05,
+      lerp: 0.11,
+      gestureOrientation: "vertical",
+      prevent: (node) =>
+        node.hasAttribute?.("data-lenis-prevent") ||
+        (node.scrollWidth > node.clientWidth && node.scrollHeight <= node.clientHeight) ||
+        node.dataset.scrollPane === "true",
+    });
     lenis.on("scroll", ScrollTrigger.update);
 
     const tick = (time: number) => lenis.raf(time * 1000);

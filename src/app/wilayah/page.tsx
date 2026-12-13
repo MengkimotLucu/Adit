@@ -26,7 +26,7 @@ export const WILAYAH: Wilayah[] = [
     induk: "Kab. Bandung",
     latar:
       "Cileunyi punya campuran perumahan baru di sisi Jalan Raya Cileunyi dan rumah kampung yang lebih rapat. Perumahan biasanya lebih cepat karena pengelolanya sudah koordinasi dengan operator. Rumah di gang sempit butuh survei dulu karena jalur tiang dan izin penarikan kabel.",
-    alamat: ["Cileunyi", "Rancaekek"],
+    alamat: ["Cileunyi"],
   },
   {
     slug: "antapani",

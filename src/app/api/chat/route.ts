@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { spark, bebas, rupiah, site, coverage } from "@/lib/site";
 import { normalHp } from "@/lib/hp";
+import { boleh, ipDari } from "@/lib/rate-limit";
 /** Prompt bawaan, dipakai kalau tabel settings belum diisi admin. */
 const SISTEM_DEFAULT = `Kamu Adit, senior sales XL Home di Bandung. Chat di situs pemasangan WiFi. Bahasa Indonesia santai khas sales Bandung: ramah, langsung, tidak lebay.
 
@@ -30,7 +31,6 @@ ATURAN:
 - Kalau pelanggan memberikan nomor HP, ucapkan terima kasih dan arahkan lanjut ke WhatsApp. Jangan ulangi nomor di jawaban.
 - Sebut harga persis seperti data di atas.`;
 
-
 /** Balasan yang mengandung "WhatsApp" = bot mengarahkan ke sales. */
 const ARAH_WA = /whatsapp/i;
 
@@ -38,6 +38,8 @@ const ARAH_WA = /whatsapp/i;
 const NOMOR = /(?:\+?62|0)8[1-9][0-9]{6,11}(?!\d)/g;
 const bersihNomor = (t: string) => t.replace(NOMOR, "tim WhatsApp");
 type Pengaturan = { system_prompt: string | null; chatbot_aktif: boolean | null };
+
+const ID_VALID = /^[a-zA-Z0-9-]{8,64}$/;
 
 /** Baca settings dari Supabase. Gagal → pakai default, chat tetap jalan. */
 async function pengaturan(): Promise<Pengaturan | null> {
@@ -61,6 +63,10 @@ async function pengaturan(): Promise<Pengaturan | null> {
 type Body = { messages?: { role: string; content: string }[]; conversationId?: string };
 
 export async function POST(req: Request) {
+  if (!boleh(`chat:${ipDari(req)}`, 20, 60_000)) {
+    return NextResponse.json({ reply: "Terlalu banyak pesan. Tunggu satu menit lalu coba lagi." }, { status: 429 });
+  }
+
   let body: Body;
   try {
     body = await req.json();
@@ -105,6 +111,7 @@ export async function POST(req: Request) {
         max_tokens: 300,
         messages: [{ role: "system", content: system }, ...messages],
       }),
+      signal: AbortSignal.timeout(20_000),
     });
     if (!r.ok) throw new Error(await r.text());
     const data = await r.json();
@@ -120,6 +127,7 @@ export async function POST(req: Request) {
   // Nomor dari pengunjung: valid → tombol WhatsApp jadi tautan langsung dengan pesan terisi.
   // Nomor gadungan → tegaskan sekali, jangan tawarkan WhatsApp dulu.
   const masuk = messages.findLast((m) => m.role === "user")?.content ?? "";
+  // Hanya pesan pengunjung yang bikin tombol WA jadi deep-link; balasan bot tidak bisa memaksa tombol.
   const hp = normalHp(masuk);
   const adaNomor = messages.some((m) => m.role === "user" && /(?:\+?62|0)8[1-9][0-9]{6,11}(?!\d)/.test(m.content));
   if (!hp && adaNomor) {
@@ -128,7 +136,8 @@ export async function POST(req: Request) {
   }
 
   reply = bersihNomor(reply);
-  void simpan(body.conversationId, req, [...messages, { role: "assistant", content: reply }], reply, hp);
+  const conv = typeof body.conversationId === "string" && ID_VALID.test(body.conversationId) ? body.conversationId : undefined;
+  void simpan(conv, req, [...messages, { role: "assistant", content: reply }], reply, hp);
   return NextResponse.json({ reply, wa: ARAH_WA.test(reply), ...(hp && { hp, pesan: PESAN }) });
 }
 
@@ -162,6 +171,7 @@ async function simpan(
         customer_phone: hp,
         user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
       }),
+      signal: AbortSignal.timeout(4000),
     });
   } catch {
     /* transcript opsional */

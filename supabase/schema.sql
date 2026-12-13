@@ -92,6 +92,8 @@ create policy "admin hapus lead" on public.leads
 
 create policy "admin baca chat" on public.chat_messages
   for select to authenticated using (true);
+create policy "admin hapus chat" on public.chat_messages
+  for delete to authenticated using (true);
 
 create policy "admin baca settings" on public.settings
   for select to authenticated using (true);

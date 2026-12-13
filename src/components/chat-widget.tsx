@@ -91,7 +91,7 @@ export default function ChatWidget() {
         <div
           role="dialog"
           aria-label="Konsultasi pemasangan XL Home"
-          className="fixed inset-x-3 bottom-3 z-50 flex max-h-[86dvh] flex-col overflow-hidden rounded-2xl border border-ink-950/10 bg-white shadow-2xl shadow-ink-950/25 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[400px]"
+          className="fixed inset-x-3 bottom-3 z-50 flex max-h-[86dvh] flex-col data-lenis-prevent overflow-hidden rounded-2xl border border-ink-950/10 bg-white shadow-2xl shadow-ink-950/25 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[400px]"
         >
           <header className="flex items-start justify-between gap-3 border-b border-ink-950/8 px-4 py-3">
             <div>
@@ -194,18 +194,29 @@ export default function ChatWidget() {
         </div>
       )}
 
-      <div className="fixed right-4 bottom-4 z-40 sm:right-5 sm:bottom-5">
+      <div className="fixed right-4 bottom-4 z-40 flex items-center gap-2.5 sm:right-5 sm:bottom-5">
+        {!panel && (
+          <button
+            type="button"
+            onClick={() => setPanel(true)}
+            aria-label="Cek jadwal pasang lewat WhatsApp"
+            className="rounded-[1.75rem] rounded-br-lg bg-white px-4 py-2.5 text-left shadow-xl shadow-ink-950/15 transition-transform hover:-translate-y-0.5"
+          >
+            <span className="block text-[15px] font-extrabold leading-tight text-ink-900">Cek jadwal pasang</span>
+            <span className="block text-[13px] leading-tight text-ink-500">Tanya via WhatsApp</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setPanel((v) => !v)}
           aria-expanded={panel}
           aria-label={panel ? "Tutup chat" : "Buka chat"}
           title={panel ? "Tutup" : "Chat konsultasi"}
-          className={`grid size-14 place-items-center rounded-full text-white shadow-xl shadow-ink-950/25 transition-colors hover:-translate-y-0.5 active:scale-95 ${
-            panel ? "bg-ink-800" : "bg-ink-950"
+          className={`grid size-14 shrink-0 place-items-center rounded-full text-white shadow-xl shadow-[#25D366]/40 transition-transform hover:-translate-y-0.5 active:scale-95 ${
+            panel ? "bg-ink-800" : "bg-[#25D366]"
           }`}
         >
-          {panel ? <IkonX size={20} /> : <IkonChat />}
+          {panel ? <IkonX size={20} /> : <span className="scale-125"><IkonWa size={26} /></span>}
         </button>
       </div>
     </>

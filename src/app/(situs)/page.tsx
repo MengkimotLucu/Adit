@@ -2,6 +2,22 @@ import { coverage, site, wa } from "@/lib/site";
 import CekAlamat from "@/components/cek-alamat";
 import { DaftarPaket, JsonLd } from "@/components/konten";
 import { MarqueeLogoScroller } from "@/components/ui/marquee-logo-scroller";
+import PromoCarousel, { type Slide } from "@/components/ui/promo-carousel";
+
+const SLIDE: Slide[] = [
+  {
+    src: "/brand/hero-opensignal.jpg",
+    alt: "XL HOME raih penghargaan OpenSignal The Most Reliable Broadband Network 2026",
+  },
+  {
+    src: "/brand/hero-sambung-untung.jpg",
+    alt: "Promo Sambung Untung XL HOME: ajak gabung, hadiah Samsung Galaxy A57 5G sampai 1 juta GoPay",
+  },
+  {
+    src: "/brand/hero-apartemen.jpg",
+    alt: "Internet XL HOME di apartemen cuma Rp200 ribuan per bulan, gratis instalasi",
+  },
+];
 
 const TANDA = [
   ["Jadwal jelas", "Slot pasang dipilih setelah coverage lolos.", "Tanggal dan jam dari teknisi, bukan 'besok pagi pastinya'."],
@@ -29,33 +45,29 @@ export default function Home() {
     <main id="atas">
       <JsonLd />
 
-      {/* HERO: foto full-bleed, gelap di kiri, terang di kanan */}
-      <section className="relative isolate flex min-h-[84svh] items-center overflow-hidden bg-ink-950 grain sm:min-h-[88svh]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/img/bdg-dusk.jpg"
-          alt="Panorama Kota Bandung saat senja, jaringan fiber XL Home menjangkau rumah di seluruh Bandung Raya"
-          className="absolute inset-0 -z-10 size-full scale-105 object-cover object-[center_45%] motion-safe:animate-[drift_28s_ease-in-out_infinite_alternate]"
-          fetchPriority="high"
-        />
-        <div className="absolute inset-0 -z-10 scrim-hero" aria-hidden />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/85 via-ink-950/10 to-transparent lg:from-ink-950/60 lg:via-transparent" aria-hidden />
+      {/* HERO: background putih, tipografi gelap */}
+      <section className="relative isolate flex min-h-[84svh] items-center overflow-hidden bg-white sm:min-h-[88svh]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(100%_80%_at_85%_0%,#e8f6ff_0%,#ffffff_60%)]" />
+          <div className="absolute -right-40 -top-40 size-[44rem] rounded-full bg-xl-teal/8 blur-3xl" />
+          <div className="absolute -bottom-56 -left-24 size-[38rem] rounded-full bg-xl-lime/12 blur-3xl" />
+        </div>
 
-        <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:py-28">
+        <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:py-28">
           <div>
-            <p style={{ animationDelay: "0s" }} className="stagger flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/8 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-white/85 backdrop-blur-sm">
+            <p style={{ animationDelay: "0s" }} className="stagger flex w-fit items-center gap-2 rounded-full border border-ink-950/12 bg-white px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-ink-700">
               <span className="relative flex size-1.5" aria-hidden>
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-xl-lime opacity-75" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-xl-lime" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-xl-teal opacity-75" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-xl-teal" />
               </span>
               Adit · Sales resmi XL HOME Bandung Raya
             </p>
 
-            <h1 style={{ animationDelay: "0.08s" }} className="stagger mt-7 max-w-[16ch] text-display font-semibold text-balance text-white">
+            <h1 style={{ animationDelay: "0.08s" }} className="stagger mt-7 max-w-[16ch] text-display font-semibold text-balance text-ink-950">
               Pasang WiFi XL Home Bandung, cek alamat dulu
             </h1>
 
-            <p style={{ animationDelay: "0.16s" }} className="stagger mt-6 max-w-[46ch] text-[15px] leading-relaxed text-white/75 sm:text-base">
+            <p style={{ animationDelay: "0.16s" }} className="stagger mt-6 max-w-[46ch] text-[15px] leading-relaxed text-ink-600 sm:text-base">
               Fiber XL Home buat rumah dan cluster di Bandung Raya. Kirim alamat dulu, kami cek jalur
               fibernya. Kalau tersedia, pasang dijadwalkan setelah registrasi selesai. Pasang Rp 0 di
               area perumahan, harga sudah termasuk PPN, dan kecepatannya tidak turun di akhir bulan.
@@ -64,18 +76,10 @@ export default function Home() {
             <div style={{ animationDelay: "0.24s" }} className="stagger mt-9 flex flex-wrap items-center gap-3">
               <a
                 href="#cek"
-                className="group rounded-xl bg-xl-lime px-6 py-3.5 text-sm font-semibold text-ink-950 transition-all hover:-translate-y-0.5 hover:bg-xl-lime-deep"
+                className="group rounded-xl bg-ink-950 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-ink-800"
               >
                 Cek coverage alamat
                 <span className="ml-2 inline-block transition-transform group-hover:translate-x-1" aria-hidden>→</span>
-              </a>
-              <a
-                href={wa(site.wa1, "Halo, alamat saya di Bandung. Mau cek coverage XL Home.")}
-                target="_blank"
-                rel="noopener"
-                className="rounded-xl border border-white/25 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/60"
-              >
-                WhatsApp
               </a>
             </div>
           </div>
@@ -83,35 +87,35 @@ export default function Home() {
           {/* Kartu harga mengambang: pecah grid, bukan strip angka biasa. Disembunyikan di HP
               karena harga dan paket sudah tampil penuh di section HARGA. */}
           <div style={{ animationDelay: "0.34s" }} className="stagger hidden lg:block lg:pb-2">
-            <div className="rounded-3xl border border-white/15 bg-white/8 p-6 backdrop-blur-md">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-xl-lime">Paling sering diambil</p>
-              <p className="mt-4 flex items-baseline gap-2 text-white">
+            <div className="rounded-3xl border border-ink-950/10 bg-white p-6 shadow-[0_24px_60px_-32px_rgba(15,42,85,0.35)]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-500">Paling sering diambil</p>
+              <p className="mt-4 flex items-baseline gap-2 text-ink-950">
                 <span className="text-tower tnum font-semibold">250</span>
-                <span className="text-sm font-medium text-white/70">Mbps</span>
+                <span className="text-sm font-medium text-ink-500">Mbps</span>
               </p>
-              <p className="mt-1 text-sm text-white/60">Spark 250 · upload simetris · tanpa FUP</p>
-              <p className="mt-5 border-t border-white/15 pt-4 text-2xl font-semibold tracking-tight text-white tnum">
+              <p className="mt-1 text-sm text-ink-500">Spark 250 · upload simetris · tanpa FUP</p>
+              <p className="mt-5 border-t border-ink-950/10 pt-4 text-2xl font-semibold tracking-tight text-ink-950 tnum">
                 Rp 254.190
-                <span className="ml-1.5 text-xs font-normal text-white/55">/bulan, sudah PPN</span>
+                <span className="ml-1.5 text-xs font-normal text-ink-500">/bulan, sudah PPN</span>
               </p>
               <a
                 href={wa(site.wa1, "Halo, saya tertarik Spark 250 Mbps di Bandung.")}
                 target="_blank"
                 rel="noopener"
-                className="mt-5 block rounded-xl bg-white py-3 text-center text-sm font-semibold text-ink-950 transition-colors hover:bg-xl-lime"
+                className="mt-5 block rounded-xl bg-ink-950 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-ink-800"
               >
                 Ambil paket ini
               </a>
             </div>
-            <dl className="mt-6 flex gap-8 border-t border-white/15 pt-5">
+            <dl className="mt-6 flex gap-8 border-t border-ink-950/10 pt-5">
               {[
                 ["1–2 jam", "Pasang"],
                 ["Rp 0", "Pasang"],
                 ["08–21", "Jam balas"],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-base font-semibold tracking-tight text-white">{k}</dt>
-                  <dd className="mt-0.5 text-[11px] text-white/55">{v}</dd>
+                  <dt className="text-base font-semibold tracking-tight text-ink-950">{k}</dt>
+                  <dd className="mt-0.5 text-[11px] text-ink-500">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -134,27 +138,42 @@ export default function Home() {
         </div>
       </section>
 
+      {/* PROMO: poster resmi XL HOME sebagai kartu, bukan background */}
+      <section className="border-b border-ink-950/10 bg-paper">
+        <div className="mx-auto max-w-6xl px-5 py-16 lg:py-20">
+          <div className="max-w-[52ch]" data-reveal>
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Kabar XL HOME</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink-950">
+              Promo dan penghargaan resmi XL HOME
+            </h2>
+          </div>
+          <div className="mt-8" data-reveal>
+            <PromoCarousel slides={SLIDE} />
+          </div>
+        </div>
+      </section>
+
       <CekAlamat />
 
       {/* HARGA */}
-      <section className="bg-ink-950 text-white">
+      <section className="bg-white">
         <div className="mx-auto max-w-6xl px-5 pt-20 pb-10 lg:pt-28">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-[62ch]" data-reveal>
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-xl-lime">Harga</p>
-              <h2 className="mt-3 text-display font-semibold text-balance text-white">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Harga</p>
+              <h2 className="mt-3 text-display font-semibold text-balance text-ink-950">
                 Harga yang kamu bayar, bukan harga promo
               </h2>
-              <p className="mt-5 text-[15px] leading-relaxed text-white/65">
+              <p className="mt-5 text-[15px] leading-relaxed text-ink-600">
                 Pilih sesuai posisi rumahmu. Perumahan dan cluster pakai SPARK, harganya sudah
                 termasuk PPN 11%. Di luar cluster pakai skema area bebas.{" "}
-                <a href="/banding" className="font-medium text-white underline decoration-xl-lime decoration-2 underline-offset-4">
+                <a href="/banding" className="font-medium text-ink-950 underline decoration-xl-lime decoration-2 underline-offset-4">
                   Bandingkan dengan IndiHome, MyRepublic, dan Biznet
                 </a>
                 .
               </p>
             </div>
-            <a href="/harga" className="group inline-flex shrink-0 text-sm font-medium text-xl-lime hover:text-white">
+            <a href="/harga" className="group inline-flex shrink-0 text-sm font-medium text-ink-950 underline decoration-xl-lime decoration-2 underline-offset-4 hover:decoration-ink-950">
               Halaman harga lengkap
               <span className="ml-1.5 transition-transform group-hover:translate-x-1" aria-hidden>→</span>
             </a>

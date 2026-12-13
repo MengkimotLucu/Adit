@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { supabaseServer, adminUser, supabaseSiap } from "@/lib/supabase-server";
+import { adminUser, supabaseSiap } from "@/lib/supabase-server";
+import { MODE_DEMO } from "@/lib/demo";
 import { masuk, keluar } from "./actions";
 import Sidebar from "./sidebar";
 
@@ -15,14 +16,23 @@ export default async function AdminLayout({
   children: React.ReactNode;
   searchParams?: Promise<{ error?: string }>;
 }) {
-  const user = await adminUser();
-  const errorParam = (await searchParams)?.error;
+  const [user, params] = await Promise.all([adminUser(), searchParams]);
+  const errorParam = params?.error;
+  // Production tanpa Supabase = demo aktif = pintu terbuka. Jangan pernah sampai staging live di sini.
+  const demoDiblokir = MODE_DEMO && process.env.NODE_ENV === "production";
 
   // Belum ada sesi: halaman login berdiri sendiri, tanpa sidebar.
-  if (!user) {
+  if (!user || demoDiblokir) {
     return (
       <main className="grid min-h-dvh place-items-center bg-paper px-5 py-12">
         <div className="w-full max-w-sm">
+          {demoDiblokir ? (
+            <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-800">
+              Dashboard belum dikonfigurasi: <code>SUPABASE_URL</code> / <code>SUPABASE_ANON_KEY</code> kosong.
+              Login dimatikan di production. Isi env di Vercel lalu redeploy.
+            </div>
+          ) : (
+            <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/xl-home.svg" alt="XL Home" className="h-6 w-auto" width={248} height={72} />
           <h1 className="mt-8 text-xl font-semibold text-ink-950">Masuk dashboard</h1>
@@ -67,6 +77,8 @@ export default async function AdminLayout({
               </p>
             )}
           </form>
+            </>
+          )}
         </div>
       </main>
     );

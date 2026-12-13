@@ -4,6 +4,7 @@ import "./globals.css";
 import Smooth from "@/components/smooth";
 import { Analytics } from "@/components/analytics";
 import TrackKlik from "@/components/track-klik";
+import { PaketPopup } from "@/components/ui/paket-popup";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -60,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         <Smooth />
         <TrackKlik />
-        {children}
+        <PaketPopup>{children}</PaketPopup>
         <Analytics />
       </body>
     </html>

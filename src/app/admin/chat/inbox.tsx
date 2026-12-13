@@ -43,8 +43,13 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
 
   function hapus(id: string) {
     if (!window.confirm("Hapus percakapan ini? Tidak bisa dibatalkan.")) return;
-    setTerhapus((s) => [...s, id]);
-    void hapusPercakapan(id).then(() => router.refresh());
+    void hapusPercakapan(id).then(
+      () => {
+        setTerhapus((s) => [...s, id]);
+        router.refresh();
+      },
+      (e: unknown) => window.alert(e instanceof Error ? e.message : "Hapus gagal."),
+    );
   }
 
   function kirim() {
@@ -55,13 +60,13 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
   }
 
   return (
-    <div className="grid h-dvh grid-rows-[auto_1fr] overflow-hidden lg:h-dvh lg:grid-cols-[340px_1fr] lg:grid-rows-1">
+    <div className="grid h-dvh overflow-hidden lg:grid-cols-[340px_1fr]">
       {/* Kolom kiri: daftar percakapan */}
       <section
         className={`flex min-h-0 flex-col border-r border-ink-950/10 bg-white ${aktif ? "hidden lg:flex" : "flex"}`}
         aria-label="Daftar percakapan"
       >
-        <div className="border-b border-ink-950/8 px-4 pb-3 pt-4">
+        <div className="border-b border-ink-950/8 py-3 pl-16 pr-4 lg:px-4 lg:pb-3 lg:pt-4">
           <div className="flex items-center justify-between">
             <h1 className="text-base font-semibold text-ink-950">Percakapan</h1>
             <span className="rounded-full bg-xl-lime/25 px-2 py-0.5 text-[10px] font-semibold text-ink-950">
@@ -137,7 +142,7 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
           </div>
         ) : (
           <>
-            <header className="flex h-14 shrink-0 items-center gap-3 border-b border-black/5 bg-[#f0f2f5] px-3">
+            <header className="flex min-h-14 shrink-0 items-center gap-1.5 border-b border-black/5 bg-[#f0f2f5] px-2 lg:gap-3 lg:px-3">
               <Link href="/admin/chat" aria-label="Kembali ke daftar" className="grid size-9 place-items-center rounded-full text-ink-700 hover:bg-black/5 lg:hidden">
                 <ChevronLeft size={20} />
               </Link>

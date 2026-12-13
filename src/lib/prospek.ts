@@ -17,7 +17,6 @@ const KECAMATAN = [
   "Cicendo", "Ujungberung", "Baleendah", "Bojongsoang", "Cileunyi", "Dayeuhkolot", "Katapang",
   "Margaasih", "Margahayu", "Rancaekek", "Soreang", "Cimahi Utara", "Cimahi Tengah",
   "Cimahi Selatan", "Batujajar", "Lembang", "Ngamprah", "Padalarang", "Parongpong",
-  "Cimanggung", "Jatinangor", "Tanjungsari",
 ];
 
 const OVERPASS = [
@@ -50,8 +49,8 @@ type OverpassNode = {
   tags?: Record<string, string>;
 };
 
-/** Bounding box kasar Bandung Raya (Kab. Bandung, Kota, Cimahi, KBB, Jatinangor). */
-export const BBOX = { s: -7.15, w: 107.31, n: -6.7, e: 107.82 };
+/** Bounding box Bandung Raya (Kab. Bandung, Kota, Cimahi, KBB). Sengaja mengecualikan Kab. Sumedang. */
+export const BBOX = { s: -7.15, w: 107.31, n: -6.7, e: 107.72 };
 
 export async function tarikOverpass(batas = BBOX): Promise<Prospek[]> {
   let terakhir = "";
@@ -110,7 +109,6 @@ const PUSAT_KECAMATAN: Record<string, [number, number]> = {
   Soreang: [-7.025, 107.518], "Cimahi Utara": [-6.868, 107.545], "Cimahi Tengah": [-6.884, 107.537],
   "Cimahi Selatan": [-6.912, 107.549], Batujajar: [-6.914, 107.497], Lembang: [-6.812, 107.617],
   Ngamprah: [-6.834, 107.493], Padalarang: [-6.84, 107.478], Parongpong: [-6.803, 107.578],
-  Cimanggung: [-6.948, 107.822], Jatinangor: [-6.938, 107.778], Tanjungsari: [-6.917, 107.798],
 };
 
 function normalisasi(elements: OverpassNode[]): Prospek[] {

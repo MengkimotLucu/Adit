@@ -29,11 +29,6 @@
 }
 
 /* Overlay foto: navy di kiri, transparan di kanan. Dipakai sekali di hero. */
-.scrim-hero {
-  background:
-    linear-gradient(100deg, #0f2a55 0%, #0f2a55f2 34%, #0f2a5599 62%, #0f2a55d9 100%),
-    radial-gradient(120% 90% at 15% 10%, #153a7500 40%, #0f2a55 100%);
-}
 /* Nav: satu set variabel, JS cuma menyalakan data-kecil. */
 [data-nav] {
   --nav-py: 1.125rem;
