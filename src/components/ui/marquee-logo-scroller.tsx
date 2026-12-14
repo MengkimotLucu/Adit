@@ -13,52 +13,31 @@ interface MarqueeLogoScrollerProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 /**
- * Marquee logo tanpa kotak dan tanpa jeda: salinan kedua menempel tepat di belakang
- * salinan pertama, jadi setelah logo terakhir langsung logo pertama lagi.
- * ponytail: animasi CSS ditanam di sini supaya tak perlu ubah globals.css.
+ * Grid logo statis: rata 4 kolom desktop, 2 kolom mobile.
+ * Tanpa animasi berjalan supaya setiap logo terbaca penuh.
  */
 const MarqueeLogoScroller = React.forwardRef<HTMLDivElement, MarqueeLogoScrollerProps>(
-  ({ logos, speed = "normal", className, ...props }, ref) => {
-    const animationDuration = { normal: "40s", slow: "80s", fast: "18s" }[speed];
-
+  ({ logos, className, ...props }, ref) => {
     return (
-      <>
-        <style>{`
-          @keyframes marquee {
-            from { transform: translate3d(0, 0, 0); }
-            to { transform: translate3d(-50%, 0, 0); }
-          }
-        `}</style>
-
-        <div
-          ref={ref}
-          className={cn("w-full overflow-hidden", className)}
-          style={{ maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)" }}
-          {...props}
-        >
-          {/* Dua salinan identik: lebar total = 2x baris logo, jadi geser -50% pas nyambung.
-              Kotak logo persegi (size-28/32) supaya ukuran rapi rata; gambar object-contain, tidak di-zoom. */}
+      <div
+        ref={ref}
+        className={cn("grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5", className)}
+        {...props}
+      >
+        {logos.map((logo, index) => (
           <div
-            className="flex w-max items-center hover:[animation-play-state:paused]"
-            style={{ animation: `marquee ${animationDuration} linear infinite` }}
+            key={index}
+            className="group relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-ink-950/8 bg-white p-4 sm:p-5"
           >
-            {[...logos, ...logos].map((logo, index) => (
-              <div
-                key={index}
-                aria-hidden={index >= logos.length}
-                className="group relative flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-3 sm:size-32"
-              >
-                <div
-                  style={{ "--from": logo.gradient.from, "--via": logo.gradient.via, "--to": logo.gradient.to } as React.CSSProperties}
-                  className="absolute inset-0 scale-150 bg-gradient-to-br from-[var(--from)] via-[var(--via)] to-[var(--to)] opacity-0 transition-all duration-700 ease-out group-hover:scale-100 group-hover:opacity-100"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={logo.src} alt={logo.alt} loading="lazy" className="relative h-full w-full object-contain" />
-              </div>
-            ))}
+            <div
+              style={{ "--from": logo.gradient.from, "--via": logo.gradient.via, "--to": logo.gradient.to } as React.CSSProperties}
+              className="absolute inset-0 scale-150 bg-gradient-to-br from-[var(--from)] via-[var(--via)] to-[var(--to)] opacity-0 transition-all duration-700 ease-out group-hover:scale-100 group-hover:opacity-100"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo.src} alt={logo.alt} loading="lazy" className="relative h-full w-full object-contain" />
           </div>
-        </div>
-      </>
+        ))}
+      </div>
     );
   },
 );
