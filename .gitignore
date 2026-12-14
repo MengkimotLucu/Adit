@@ -50,3 +50,10 @@ next-env.d.ts
 /skills/
 /skill-repos/
 /docs/tangkapan/
+
+# folder supabase (migrasi DB lokal; deploy tanpa ini)
+/supabase/
+
+# dokumen & data kerja di luar kode
+/docs/
+/.playwright-mcp/
