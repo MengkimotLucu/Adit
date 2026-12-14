@@ -10,7 +10,7 @@ export default function CekAlamat() {
 
   return (
     <section id="cek" className="scroll-mt-20 bg-paper-2/50">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20 lg:py-20">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20 lg:py-32">
         <div data-reveal>
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Cek coverage</p>
           <h2 className="mt-3 text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-tight text-ink-950 text-balance">
