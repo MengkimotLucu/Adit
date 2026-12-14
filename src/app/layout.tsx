@@ -57,6 +57,7 @@ export const metadata: Metadata = {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/brand/icon.svg", sizes: "64x64", type: "image/svg+xml" }],
   },
+  verification: { google: "uQZ8CbvvdhRagnXCWlkCK5Opi7WFjjK7YXRP6SHfkI8" },
   appleWebApp: { title: "XL Home Bandung" },
 };
 

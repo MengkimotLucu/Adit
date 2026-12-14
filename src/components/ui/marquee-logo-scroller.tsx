@@ -46,14 +46,14 @@ const MarqueeLogoScroller = React.forwardRef<HTMLDivElement, MarqueeLogoScroller
               <div
                 key={index}
                 aria-hidden={index >= logos.length}
-                className="group relative flex h-20 w-48 shrink-0 items-center justify-center overflow-hidden rounded-xl px-6"
+                className="group relative flex h-24 w-56 shrink-0 items-center justify-center overflow-hidden rounded-xl px-6 sm:h-28 sm:w-64"
               >
                 <div
                   style={{ "--from": logo.gradient.from, "--via": logo.gradient.via, "--to": logo.gradient.to } as React.CSSProperties}
                   className="absolute inset-0 scale-150 bg-gradient-to-br from-[var(--from)] via-[var(--via)] to-[var(--to)] opacity-0 transition-all duration-700 ease-out group-hover:scale-100 group-hover:opacity-100"
                 />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={logo.src} alt={logo.alt} loading="lazy" className="relative max-h-[90%] w-auto max-w-full object-contain" />
+                <img src={logo.src} alt={logo.alt} loading="lazy" className="relative max-h-[85%] w-auto max-w-full object-contain" />
               </div>
             ))}
           </div>

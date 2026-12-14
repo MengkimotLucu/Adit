@@ -157,7 +157,7 @@ export default function Home() {
 
       {/* HARGA */}
       <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-5 pt-20 pb-10 lg:pt-28">
+        <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 lg:pt-20 lg:pb-20">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-[62ch]" data-reveal>
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Harga</p>
@@ -186,7 +186,7 @@ export default function Home() {
       </section>
 
       {/* TESTIMONI: logo klien, marquee menyambung ke section Area */}
-      <section className="bg-paper pb-4 pt-16 lg:pt-20">
+      <section className="bg-paper pt-16 lg:pt-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-[46ch]" data-reveal>
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Dipercaya bisnis lokal</p>
@@ -202,8 +202,8 @@ export default function Home() {
       </section>
 
       {/* COVERAGE ringkas */}
-      <section className="border-b border-ink-950/10 bg-paper pt-10 pb-20 lg:pt-12 lg:pb-28">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16 lg:py-28">
+      <section className="border-b border-ink-950/10 bg-paper">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-16 pb-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16 lg:pt-20 lg:pb-24">
           <div data-reveal>
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Area</p>
             <h2 className="mt-3 text-display font-semibold text-ink-950">Bandung Raya</h2>
@@ -236,7 +236,7 @@ export default function Home() {
 
       {/* CARA PASANG: timeline horizontal dengan garis penghubung */}
       <section className="border-b border-ink-950/10">
-        <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 lg:pt-20 lg:pb-24">
           <h2 className="max-w-[26ch] text-display font-semibold text-balance text-ink-950" data-reveal>
             Dari chat sampai internet nyala
           </h2>
