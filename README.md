@@ -29,7 +29,7 @@ Semua ada di `.env.example`. `.env.local` **tidak pernah** di-commit.
 
 | Variabel | Wajib | Catatan |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | tidak | Default `https://xlhomebandung.id`, dipakai sitemap/robots |
+| `NEXT_PUBLIC_SITE_URL` | tidak | Default `https://aditxlhomebdg.id`, dipakai sitemap/robots |
 | `SUPABASE_URL` | tidak | Kosong = dashboard jalan dalam **mode demo** |
 | `SUPABASE_ANON_KEY` | tidak | Dipakai auth admin |
 | `SUPABASE_SERVICE_ROLE_KEY` | tidak | Server-side saja, jangan pernah di client |

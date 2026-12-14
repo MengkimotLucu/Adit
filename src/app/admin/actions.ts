@@ -15,7 +15,7 @@ async function requireUser() {
 }
 
 export async function masuk(formData: FormData) {
-  if (MODE_DEMO && process.env.NODE_ENV === "production") redirect("/admin?error=1");
+  if (MODE_DEMO && process.env.NEXT_PUBLIC_DEMO !== "1") redirect("/admin?error=1");
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
 

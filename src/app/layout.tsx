@@ -12,7 +12,7 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://xlhomebandung.id";
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aditxlhomebdg.id";
 
 const JUDUL = "Pasang WiFi XL Home Bandung, Cek Coverage Dulu";
 const DESKRIPSI =

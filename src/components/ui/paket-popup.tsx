@@ -87,26 +87,28 @@ export function PaketPopup({ children }: { children: React.ReactNode }) {
     };
 
     const keDetail = () => setFase("detail");
-    // Paket 250 ke atas = Speed Booster: naik ke standar dulu, jeda, lalu "boost".
-    if (paket.mbps >= 250 && paket.mbps < 1000) {
-      const dari = paket.mbps === 250 ? 100 : paket.mbps - 100;
-      setCaption(`Kecepatan standar ${dari} Mbps...`);
-      anim(0, dari, 800, () => {
-        tunda(() => {
-          setCaption("Speed Booster aktif!");
-          anim(dari, paket.mbps, 900, () => {
-            setCaption(`Naik jadi ${paket.mbps} Mbps dengan Speed Booster!`);
-            tunda(keDetail, 700);
-          });
-        }, 250);
-      });
-    } else {
-      setCaption(paket.mbps >= 1000 ? "Mengukur kecepatan gigabit..." : "Mengukur kecepatan internet...");
-      anim(0, paket.mbps, SPEED_MS, () => {
-        setCaption(paket.mbps >= 1000 ? "Hingga 1 Gbps. Kelas Gigabit!" : `Hingga ${paket.mbps} Mbps. Ngebut!`);
-        tunda(keDetail, 700);
-      });
-    }
+    const teruskan = () =>
+      paket.mbps >= 250 && paket.mbps < 1000 ? (() => {
+        const dari = paket.mbps === 250 ? 100 : paket.mbps - 100;
+        setCaption(`Kecepatan standar ${dari} Mbps...`);
+        anim(0, dari, 800, () => {
+          tunda(() => {
+            setCaption("Speed Booster aktif!");
+            anim(dari, paket.mbps, 900, () => {
+              setCaption(`Naik jadi ${paket.mbps} Mbps dengan Speed Booster!`);
+              tunda(keDetail, 700);
+            });
+          }, 250);
+        });
+      })() : (() => {
+        setCaption(paket.mbps >= 1000 ? "Mengukur kecepatan gigabit..." : "Mengukur kecepatan internet...");
+        anim(0, paket.mbps, SPEED_MS, () => {
+          setCaption(paket.mbps >= 1000 ? "Hingga 1 Gbps. Kelas Gigabit!" : `Hingga ${paket.mbps} Mbps. Ngebut!`);
+          tunda(keDetail, 700);
+        });
+      })();
+    // Caption awal + animasi ditunda 1 frame supaya setState tidak memicu cascading render di effect.
+    raf.current = requestAnimationFrame(teruskan);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setPaket(null);

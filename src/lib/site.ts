@@ -4,7 +4,7 @@
 export const site = {
   brand: "XL Home",
   brandAlt: "XL SATU",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://xlhomebandung.id",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aditxlhomebdg.id",
   area: "Bandung Raya",
   wa1: "628976461233", // 0897-6461-233
   wa2: "6281977655046", // 0819-7765-5046

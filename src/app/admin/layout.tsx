@@ -19,7 +19,7 @@ export default async function AdminLayout({
   const [user, params] = await Promise.all([adminUser(), searchParams]);
   const errorParam = params?.error;
   // Production tanpa Supabase = demo aktif = pintu terbuka. Jangan pernah sampai staging live di sini.
-  const demoDiblokir = MODE_DEMO && process.env.NODE_ENV === "production";
+  const demoDiblokir = MODE_DEMO && process.env.NEXT_PUBLIC_DEMO !== "1";
 
   // Belum ada sesi: halaman login berdiri sendiri, tanpa sidebar.
   if (!user || demoDiblokir) {
