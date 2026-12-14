@@ -53,6 +53,11 @@ export const metadata: Metadata = {
     images: ["/img/bdg-dusk.jpg"],
   },
   formatDetection: { telephone: false },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/brand/icon.svg", sizes: "64x64", type: "image/svg+xml" }],
+  },
+  appleWebApp: { title: "XL Home Bandung" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

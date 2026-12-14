@@ -36,6 +36,46 @@ export const WILAYAH: Wilayah[] = [
       "Antapani termasuk wilayah paling padat di Bandung. Jalur fiber sudah ada di banyak jalan utama, tapi titik ODP penuh karena satu titik dipakai banyak rumah. Kalau ODP di depan rumahmu penuh, pemasangan bisa menunggu penambahan kapasitas. Ini hal yang saya cek sebelum kamu daftar.",
     alamat: ["Antapani", "Mandalajati", "Arcamanik"],
   },
+  {
+    slug: "kabupaten-bandung",
+    nama: "Kabupaten Bandung",
+    induk: "Kab. Bandung",
+    latar:
+      "Kabupaten Bandung membentang dari Dayeuhkolot sampai Soreang. Perumahan baru di Rancaekek, Margahayu, dan Bojongsoang biasanya sudah dilalui fiber. Rumah di jalan desa dan gang sempit butuh survei karena tiang dan jalur kabel belum tentu ada. Untuk area Selatan seperti Soreang, jarak ke ODP lebih panjang sehingga waktu pasang bisa lebih lama.",
+    alamat: ["Baleendah", "Bojongsoang", "Dayeuhkolot", "Margahayu", "Soreang", "Rancaekek", "Cileunyi"],
+  },
+  {
+    slug: "bandung-barat",
+    nama: "Bandung Barat",
+    induk: "Kab. Bandung Barat",
+    latar:
+      "Bandung Barat terbagi dua pola: koridor Padalarang–Ngamprah–Batujajar yang dekat jalur utama, dan koridor Lembang–Parongpong yang berbukit. Di koridor utama fiber banyak tersedia. Di Lembang dan Parongpong, villa dan rumah kebun sering jauh dari titik ODP, jadi ketersediaan harus dicek per alamat dan tidak bisa disamakan dengan Bandung kota.",
+    alamat: ["Padalarang", "Ngamprah", "Batujajar", "Lembang", "Parongpong"],
+  },
+  {
+    slug: "bandung-timur",
+    nama: "Bandung Timur",
+    induk: "Kota Bandung",
+    latar:
+      "Bandung Timur mencakup Cibiru, Ujungberung, Arcamanik, dan Gedebage. Kawasan ini punya banyak perumahan baru di sisi timur dan pembangunan kawasan Gedebage. Fiber relatif tersedia di perumahan, tetapi titik ODP di jalan lama sering penuh. Rumah di perkampungan padat Ujungberung butuh cek jalur tiang sebelum dijadwalkan.",
+    alamat: ["Cibiru", "Ujungberung", "Arcamanik", "Gedebage", "Antapani"],
+  },
+  {
+    slug: "bandung-selatan",
+    nama: "Bandung Selatan",
+    induk: "Kota Bandung",
+    latar:
+      "Bandung Selatan meliputi Buahbatu, Lengkong, Regol, dan Kiaracondong. Wilayah ini padat dan banyak kos serta rumah kontrakan, sehingga ODP di satu titik dipakai banyak pelanggan. Kalau ODP penuh, pemasangan menunggu penambahan kapasitas. Untuk kos dan kontrakan, perlu izin pemilik bangunan sebelum jadwal teknisi ditetapkan.",
+    alamat: ["Buahbatu", "Lengkong", "Regol", "Kiaracondong", "Batununggal"],
+  },
+  {
+    slug: "bandung-utara",
+    nama: "Bandung Utara",
+    induk: "Kota Bandung",
+    latar:
+      "Bandung Utara mencakup Coblong, Cidadap, Sukasari, Sukajadi, dan Cicendo. Area ini banyak rumah lama dan kos mahasiswa di sekitar kampus. Jalur fiber umumnya sudah lewat di jalan utama, tetapi rumah di gang dalam atau di kontur berbukit seperti Dago atas dan Setiabudi perlu survei karena jalur kabel bisa terhalang pohon dan kemiringan tanah.",
+    alamat: ["Coblong", "Cidadap", "Sukasari", "Sukajadi", "Cicendo"],
+  },
 ];
 
 export const metadata: Metadata = {

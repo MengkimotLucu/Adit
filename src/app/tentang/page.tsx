@@ -59,6 +59,7 @@ export default function Tentang() {
                     Sales resmi XL Home
                   </p>
                   <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink-950">Adit</h1>
+                  <p className="mt-1 text-sm font-medium text-ink-700">Sales resmi XL Home Bandung</p>
                   <p className="mt-1 text-sm text-ink-600">Bandung Raya · aktif 08.00–21.00 WIB</p>
 
                   <dl className="mt-6 space-y-3 border-t border-ink-950/10 pt-5 text-sm">

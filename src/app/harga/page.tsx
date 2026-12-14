@@ -18,7 +18,7 @@ export default function Harga() {
           <Kembali />
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Harga</p>
           <h1 className="mt-3 max-w-[20ch] text-display font-semibold text-balance text-ink-950">
-            Harga yang kamu bayar, bukan harga promo
+            Harga Paket WiFi XL Home Bandung 2026
           </h1>
           <p className="mt-5 max-w-[58ch] text-[15px] leading-relaxed text-ink-600">
             Dua skema tergantung posisi rumah. Perumahan dan cluster pakai SPARK, harga sudah

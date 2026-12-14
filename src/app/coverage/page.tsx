@@ -60,7 +60,7 @@ export default function Coverage() {
           <Kembali />
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Area</p>
           <h1 className="mt-3 text-display font-semibold text-balance text-ink-950">
-            Jangkauan WiFi XL Home di Bandung Raya
+            Jangkauan WiFi XL Home di Bandung Raya per Kecamatan
           </h1>
           <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-ink-600">
             Daftar ini wilayah yang paling sering kami pasang. Masuk kecamatan belum berarti jalur
