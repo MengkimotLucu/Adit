@@ -37,7 +37,7 @@ const MarqueeLogoScroller = React.forwardRef<HTMLDivElement, MarqueeLogoScroller
           {...props}
         >
           {/* Dua salinan identik: lebar total = 2x baris logo, jadi geser -50% pas nyambung.
-              Tiap logo pakai padding horizontal (bukan gap) supaya tak ada celah di titik sambung. */}
+              Kotak logo persegi (size-28/32) supaya ukuran rapi rata; gambar object-contain, tidak di-zoom. */}
           <div
             className="flex w-max items-center hover:[animation-play-state:paused]"
             style={{ animation: `marquee ${animationDuration} linear infinite` }}
@@ -46,14 +46,14 @@ const MarqueeLogoScroller = React.forwardRef<HTMLDivElement, MarqueeLogoScroller
               <div
                 key={index}
                 aria-hidden={index >= logos.length}
-                className="group relative flex h-20 w-44 shrink-0 items-center justify-center overflow-hidden rounded-xl px-6 sm:h-24 sm:w-52"
+                className="group relative flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-3 sm:size-32"
               >
                 <div
                   style={{ "--from": logo.gradient.from, "--via": logo.gradient.via, "--to": logo.gradient.to } as React.CSSProperties}
                   className="absolute inset-0 scale-150 bg-gradient-to-br from-[var(--from)] via-[var(--via)] to-[var(--to)] opacity-0 transition-all duration-700 ease-out group-hover:scale-100 group-hover:opacity-100"
                 />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={logo.src} alt={logo.alt} loading="lazy" className="relative max-h-[75%] w-auto max-w-full object-contain" />
+                <img src={logo.src} alt={logo.alt} loading="lazy" className="relative h-full w-full object-contain" />
               </div>
             ))}
           </div>
