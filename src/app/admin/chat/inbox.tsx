@@ -8,16 +8,19 @@ import { site, wa } from "@/lib/site";
 import { hapusPercakapan } from "../actions";
 import type { Percakapan } from "./page";
 
-const jam = (iso: string) =>
-  new Date(iso).toLocaleString("id-ID", { hour: "2-digit", minute: "2-digit" });
+const TZ = "Asia/Jakarta";
+
+const jam = (iso: string) => new Date(iso).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+
+// Bandingkan tanggal kalender WIB, bukan selisih 24 jam.
+const tglWIB = (d: Date) => d.toLocaleDateString("id-ID", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: TZ });
 
 const tanggal = (iso: string) => {
   const d = new Date(iso);
   const hari = new Date();
-  const beda = Math.floor((hari.getTime() - d.getTime()) / 86_400_000);
-  if (beda === 0) return "Hari ini";
-  if (beda === 1) return "Kemarin";
-  return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+  if (tglWIB(d) === tglWIB(hari)) return "Hari ini";
+  if (tglWIB(d) === tglWIB(new Date(hari.getTime() - 86_400_000))) return "Kemarin";
+  return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: TZ });
 };
 
 const inisial = (id: string) => id.slice(0, 2).toUpperCase();
@@ -25,7 +28,7 @@ const inisial = (id: string) => id.slice(0, 2).toUpperCase();
 export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terpilih: string | null }) {
   const [cari, setCari] = useState("");
   const [draft, setDraft] = useState("");
-  const [lokal, setLokal] = useState<Record<string, { role: string; content: string }[]>>({});
+  const [lokal, setLokal] = useState<Record<string, { role: string; content: string; ts?: string }[]>>({});
   const [terhapus, setTerhapus] = useState<string[]>([]);
   const router = useRouter();
   const terlihat = daftar.filter((c) => !terhapus.includes(c.id));
@@ -39,6 +42,8 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
   }, [cari, terlihat]);
 
   const aktif = terlihat.find((c) => c.id === terpilih) ?? null;
+  const pilih = (id: string) =>
+    aktif?.id === id ? (window.innerWidth < 1024 ? "/admin/chat" : `/admin/chat?c=${id}`) : `/admin/chat?c=${id}`;
   const thread = aktif ? [...aktif.transcript, ...(lokal[aktif.id] ?? [])] : [];
 
   function hapus(id: string) {
@@ -56,7 +61,10 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
     if (!aktif || !draft.trim()) return;
     const isi = draft.trim();
     setDraft("");
-    setLokal((s) => ({ ...s, [aktif.id]: [...(s[aktif.id] ?? []), { role: "user", content: isi }] }));
+    setLokal((s) => ({
+      ...s,
+      [aktif.id]: [...(s[aktif.id] ?? []), { role: "user", content: isi, ts: new Date().toISOString() }],
+    }));
   }
 
   return (
@@ -96,7 +104,7 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
             return (
               <li key={c.id} className="group flex items-stretch border-b border-ink-950/5">
                 <Link
-                  href={`/admin/chat?c=${c.id}`}
+                  href={pilih(c.id)}
                   aria-current={on ? "true" : undefined}
                   className={`flex min-w-0 flex-1 items-start gap-3 border-b border-ink-950/5 px-3 py-3 transition-colors ${
                     on ? "bg-ink-950/6" : "hover:bg-ink-950/3"
@@ -109,7 +117,7 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
                     <span className="flex items-baseline justify-between gap-2">
                       <span className="truncate text-[13px] font-medium text-ink-950">Pengunjung {c.id.slice(0, 6)}</span>
                       <span className="shrink-0 text-[10px] text-ink-400">
-                        {new Date(c.waktu).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}
+                        {jam(c.waktu)}
                       </span>
                     </span>
                     <span className="mt-0.5 block truncate text-xs text-ink-500">{c.pesanTerakhir ?? "—"}</span>
@@ -187,7 +195,7 @@ export default function Inbox({ daftar, terpilih }: { daftar: Percakapan[]; terp
                       >
                         <p className="whitespace-pre-wrap">{m.content}</p>
                         <span className="mt-1 flex items-center justify-end gap-1 text-[10px] text-ink-400">
-                          {jam(aktif.waktu)}
+                          {jam(m.ts ?? aktif.waktu)}
                           {keluar ? <Check size={12} /> : <CheckCheck size={12} className="text-[#53bdeb]" />}
                         </span>
                       </div>

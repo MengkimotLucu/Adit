@@ -147,7 +147,7 @@ const PESAN = "Halo, mau pasang XL Home. Lanjutkan percakapan dari chatbot.";
 async function simpan(
   conversationId: string | undefined,
   req: Request,
-  messages: { role: string; content: string }[],
+  messages: { role: string; content: string; ts?: string }[],
   reply: string,
   hp: string | null,
 ) {
@@ -169,7 +169,8 @@ async function simpan(
       },
       body: JSON.stringify({
         conversation_id: conversationId,
-        transcript: messages,
+        // Stempel waktu per pesan; yang belum punya ts (dari request klien) diisi waktu sekarang.
+        transcript: messages.map((m) => ({ ...m, ts: m.ts ?? new Date().toISOString() })),
         last_message: messages.findLast?.((m) => m.role === "user")?.content ?? messages.at(-1)?.content ?? null,
         last_reply: reply,
         customer_phone: hp,

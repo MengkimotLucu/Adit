@@ -14,7 +14,7 @@ export type Percakapan = {
   pesanTerakhir: string | null;
   balasan: string | null;
   telepon: string | null;
-  transcript: { role: string; content: string }[];
+  transcript: { role: string; content: string; ts?: string }[];
 };
 
 export default async function Chat({ searchParams }: { searchParams: Promise<{ c?: string }> }) {
@@ -36,7 +36,7 @@ export default async function Chat({ searchParams }: { searchParams: Promise<{ c
       const id = String(r.conversation_id);
       if (seen.has(id)) return [];
       seen.add(id);
-      const tr = Array.isArray(r.transcript) ? (r.transcript as { role: string; content: string }[]) : [];
+      const tr = Array.isArray(r.transcript) ? (r.transcript as { role: string; content: string; ts?: string }[]) : [];
       return [
         {
           id,
@@ -52,5 +52,7 @@ export default async function Chat({ searchParams }: { searchParams: Promise<{ c
     daftar = demoChat.map((c) => ({ ...c, telepon: null }));
   }
 
-  return <Inbox daftar={daftar} terpilih={c ?? daftar[0]?.id ?? null} />;
+  // Default: yang dipilih dari URL, kalau tidak ada jangan auto-pilih supaya di mobile
+  // tetap tampil daftar dulu (bukan langsung lompat ke satu percakapan).
+  return <Inbox daftar={daftar} terpilih={c ?? null} />;
 }
