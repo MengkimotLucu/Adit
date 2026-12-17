@@ -137,7 +137,7 @@ export async function POST(req: Request) {
 
   reply = bersihNomor(reply);
   const conv = typeof body.conversationId === "string" && ID_VALID.test(body.conversationId) ? body.conversationId : undefined;
-  void simpan(conv, req, [...messages, { role: "assistant", content: reply }], reply, hp);
+  await simpan(conv, req, [...messages, { role: "assistant", content: reply }], reply, hp);
   return NextResponse.json({ reply, wa: ARAH_WA.test(reply), ...(hp && { hp, pesan: PESAN }) });
 }
 
@@ -153,9 +153,13 @@ async function simpan(
 ) {
   const url = process.env.SUPABASE_URL;
   const svc = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !svc || !conversationId) return;
+  if (!conversationId) return;
+  if (!url || !svc) {
+    console.error("[chat] transcript tidak disimpan: SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY kosong");
+    return;
+  }
   try {
-    await fetch(`${url}/rest/v1/chat_messages`, {
+    const r = await fetch(`${url}/rest/v1/chat_messages`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -173,7 +177,8 @@ async function simpan(
       }),
       signal: AbortSignal.timeout(4000),
     });
-  } catch {
-    /* transcript opsional */
+    if (!r.ok) console.error(`[chat] insert transcript ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  } catch (e) {
+    console.error("[chat] insert transcript gagal:", e instanceof Error ? e.message : e);
   }
 }

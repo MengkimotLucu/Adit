@@ -3,6 +3,7 @@ import { adminUser, supabaseSiap } from "@/lib/supabase-server";
 import { MODE_DEMO } from "@/lib/demo";
 import { masuk, keluar } from "./actions";
 import Sidebar from "./sidebar";
+import IdleLogout from "./idle-logout";
 
 export const metadata: Metadata = {
   title: "Admin — XL Home Bandung",
@@ -86,6 +87,7 @@ export default async function AdminLayout({
 
   return (
     <div className="grid min-h-dvh grid-cols-1 bg-paper lg:grid-cols-[248px_1fr]">
+      <IdleLogout keluar={keluar} />
       <Sidebar email={user.email ?? ""} keluar={keluar} />
       <div className="min-w-0">{children}</div>
     </div>
