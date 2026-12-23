@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/banding`, lastModified: t, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/ganti-first-media`, lastModified: t, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/tentang`, lastModified: t, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/kebijakan-privasi`, lastModified: t, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/syarat-ketentuan`, lastModified: t, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/wilayah`, lastModified: t, changeFrequency: "monthly", priority: 0.8 },
     ...["cimahi", "cileunyi", "antapani", "kabupaten-bandung", "bandung-barat", "bandung-timur", "bandung-selatan", "bandung-utara"].map((slug) => ({
       url: `${base}/wilayah/${slug}`,

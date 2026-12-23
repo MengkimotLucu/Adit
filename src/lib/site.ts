@@ -8,6 +8,13 @@ export const site = {
   area: "Bandung Raya",
   wa1: "628976461233", // 0897-6461-233
   wa2: "6281977655046", // 0819-7765-5046
+  // Identitas bisnis. Wajib tampil publik supaya lolos review Google Ads (transparansi bisnis).
+  pemilik: "Adit",
+  email: "adhitya.rajawali13@gmail.com",
+  alamat: "Jl. Cijagra No. 5, Bandung",
+  // Ponytail: nomor telepon = WhatsApp aktif; ganti ke nomor kantor kalau nanti ada.
+  telepon: "0897-6461-233",
+  teleponHref: "+628976461233",
 };
 
 export const wa = (n: string, text = "") =>

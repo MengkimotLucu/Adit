@@ -7,6 +7,8 @@ const HALAMAN = [
   { href: "/faq", label: "Pertanyaan umum" },
   { href: "/ganti-first-media", label: "Pindah dari First Media" },
   { href: "/tentang", label: "Tentang sales" },
+  { href: "/kebijakan-privasi", label: "Kebijakan privasi" },
+  { href: "/syarat-ketentuan", label: "Syarat & ketentuan" },
 ];
 
 const IkonWA = () => (

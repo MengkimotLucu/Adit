@@ -72,6 +72,18 @@ export default function Tentang() {
                       <dd className="font-medium text-ink-950">0819-7765-5046</dd>
                     </div>
                     <div className="flex justify-between gap-4">
+                      <dt className="text-ink-500">Email</dt>
+                      <dd className="font-medium text-ink-950 break-all">
+                        <a href={`mailto:${site.email}`} className="underline hover:text-ink-700">
+                          {site.email}
+                        </a>
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-ink-500">Alamat</dt>
+                      <dd className="text-right font-medium text-ink-950">{site.alamat}</dd>
+                    </div>
+                    <div className="flex justify-between gap-4">
                       <dt className="text-ink-500">Melayani</dt>
                       <dd className="font-medium text-ink-950">Bandung Raya</dd>
                     </div>
